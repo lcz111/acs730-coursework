@@ -25,7 +25,7 @@ source "amazon-ebs" "webserver" {
 
   vpc_id            = "vpc-0d87b3c5adb6f49d0"
   subnet_id         = "subnet-09c8a9a97c31f50e8"
-  security_group_id = "sg-0a3f4e43389c4a91a"
+  security_group_id = var.security_group_id
 
   associate_public_ip_address = true
   iam_instance_profile        = "LabInstanceProfile"

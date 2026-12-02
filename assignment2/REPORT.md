@@ -139,6 +139,45 @@ policy. The second build completed successfully.
 
 Evidence: [golden-ami.png](evidence/golden-ami.png)
 
+### Supplementary Evidence Collection
+
+The original Golden AMI (ami-0e61dfbbc47451896) was used
+for the measured boot-to-ready experiment of 13 seconds.
+
+After the initial cleanup, a second Golden AMI was built
+using the same Ansible role to capture the missing
+describe-images evidence.
+
+| Property | Supplementary Build |
+|---|---|
+| AMI ID | ami-003dc328bc220ed6f |
+| AMI Name | acs730-a2-golden-webserver-20261202191629 |
+| Build Duration | 4 minutes 37 seconds |
+| State at Capture | available |
+| Snapshot ID | snap-0d44cc513b73187f2 |
+| Creation Time (UTC) | 2026-12-02T19:19:17Z |
+
+The Packer security group was changed to an input variable
+to avoid retaining a deleted security group ID.
+
+The supplementary build does not replace the original
+performance measurement. The measured results remain
+84 seconds for Terraform + Ansible and 13 seconds for
+the original Golden AMI.
+
+The rendered HTML was also read directly from the
+redeployed EC2 instance through Ansible and Session Manager.
+
+Evidence:
+
+- [Original Packer build](evidence/packer-build-original.txt)
+- [Supplementary Packer build](evidence/packer-build.txt)
+- [AMI description](evidence/ami-describe.json)
+- [Rendered template](evidence/template-rendered.txt)
+- [Role directory structure](evidence/role-tree.txt)
+- [Ansible boot measurement](evidence/boot-to-ready-ansible.txt)
+- [Golden AMI boot measurement](evidence/boot-to-ready-golden.txt)
+
 ## 7. Boot-time Comparison
 
 Two fresh EC2 instances were launched using the same
@@ -151,7 +190,7 @@ were observed.
 
 | Measurement | Terraform + Ansible | Golden AMI |
 |---|---|---|
-| Instance ID | i-0d9c497aae42dd964 | i-07eb7c5f28ef7ad7a |
+| Instance ID | HOST-ANSIBLE-TEST | HOST-GOLDEN-TEST |
 | Instance Type | t3.micro | t3.micro |
 | Launch Time (UTC) | 17:59:27 | 18:00:53 |
 | HTTP Ready (UTC) | 18:00:51 | 18:01:06 |
@@ -242,8 +281,46 @@ provisions instances from the resulting image.
 
 ## 9. Cleanup
 
-Resource cleanup is pending final deployment verification.
-The actual cleanup results will be recorded here.
+All dedicated Assignment 2 infrastructure was cleaned up
+after deployment testing and evidence collection.
+
+| Resource | Resource ID | Final Status |
+|---|---|---|
+| Terraform EC2 | HOST-ANSIBLE-TEST | Terminated |
+| Golden AMI EC2 | HOST-GOLDEN-TEST | Terminated |
+| Security Group | sg-0a3f4e43389c4a91a | Deleted |
+| Golden AMI | ami-0e61dfbbc47451896 | Deregistered |
+| EBS Snapshot | snap-07644afb039a3550c | Deleted |
+
+Terraform destroy successfully removed two managed resources.
+The Terraform state was verified to be empty.
+
+AWS CLI verification confirmed that no active Assignment 2
+EC2 instances, tagged security groups, AMIs, snapshots,
+or tagged EBS volumes remained.
+
+Shared infrastructure, including the existing S3 state bucket,
+VPC, subnet, and IAM instance profile, was preserved.
+
+The AMI and security group IDs in the experimental configuration
+are specific to this lab execution. Future executions require
+updated resource IDs and a newly built Golden AMI.
+
+Evidence: [cleanup.txt](evidence/cleanup.txt)
+
+
+### Evidence Redaction
+
+Historical EC2 instance IDs and host IP addresses in the
+submitted evidence have been consistently replaced with
+identifiable aliases to comply with the repository requirements.
+
+Original evidence was retained locally outside the repository.
+AMI IDs, snapshot IDs, timestamps, task results, HTTP status
+codes, and measured deployment durations remain unchanged.
+
+The two idempotency logs retain the same host alias to
+demonstrate that both runs targeted the same instance.
 
 ## 10. Conclusion
 

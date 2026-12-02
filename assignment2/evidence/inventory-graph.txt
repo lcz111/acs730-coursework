@@ -1,6 +1,6 @@
 @all:
   |--@ungrouped:
   |--@aws_ec2:
-  |  |--i-0a7f7f400019af564
+  |  |--HOST-IDEMPOTENCY
   |--@role_web:
-  |  |--i-0a7f7f400019af564
+  |  |--HOST-IDEMPOTENCY

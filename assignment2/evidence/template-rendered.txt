@@ -1,0 +1,39 @@
+[WARNING]: Found variable using reserved name: tags
+HOST-REDEPLOYED | CHANGED | rc=0 >>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ACS730 Assignment 2</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 60px;
+            background-color: #f4f6f8;
+            color: #243447;
+        }
+        main {
+            max-width: 800px;
+            margin: auto;
+            padding: 40px;
+            background-color: white;
+            border-radius: 12px;
+        }
+        .status {
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>ACS730 Assignment 2</h1>
+        <h2>Configuration Management and Golden AMI</h2>
+        <p class="status">Status: Online</p>
+        <p>Web server configured successfully using Ansible.</p>
+        <p>Course: ACS730</p>
+        <p>Web Server: Python HTTP Server</p>
+        <p>Managed by: Ansible Role</p>
+    </main>
+</body>
+</html>

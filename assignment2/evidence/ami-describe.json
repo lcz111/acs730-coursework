@@ -1,0 +1,66 @@
+{
+    "Images": [
+        {
+            "PlatformDetails": "Linux/UNIX",
+            "UsageOperation": "RunInstances",
+            "BlockDeviceMappings": [
+                {
+                    "Ebs": {
+                        "DeleteOnTermination": true,
+                        "Iops": 3000,
+                        "SnapshotId": "snap-0d44cc513b73187f2",
+                        "VolumeSize": 8,
+                        "VolumeType": "gp3",
+                        "Throughput": 125,
+                        "Encrypted": false
+                    },
+                    "DeviceName": "/dev/xvda"
+                }
+            ],
+            "EnaSupport": true,
+            "Hypervisor": "xen",
+            "Name": "acs730-a2-golden-webserver-20261202191629",
+            "RootDeviceName": "/dev/xvda",
+            "RootDeviceType": "ebs",
+            "SriovNetSupport": "simple",
+            "Tags": [
+                {
+                    "Key": "Course",
+                    "Value": "ACS730"
+                },
+                {
+                    "Key": "Name",
+                    "Value": "acs730-a2-golden-webserver"
+                },
+                {
+                    "Key": "Assignment",
+                    "Value": "assignment2"
+                },
+                {
+                    "Key": "Managed",
+                    "Value": "packer"
+                },
+                {
+                    "Key": "Role",
+                    "Value": "golden-webserver"
+                }
+            ],
+            "VirtualizationType": "hvm",
+            "BootMode": "uefi-preferred",
+            "ImdsSupport": "v2.0",
+            "SourceInstanceId": "HOST-PACKER-SUPPLEMENTARY",
+            "DeregistrationProtection": "disabled",
+            "SourceImageId": "ami-000d209a4fc9822c4",
+            "SourceImageRegion": "us-east-1",
+            "FreeTierEligible": true,
+            "ImageId": "ami-003dc328bc220ed6f",
+            "ImageLocation": "195356629135/acs730-a2-golden-webserver-20261202191629",
+            "State": "available",
+            "OwnerId": "195356629135",
+            "CreationDate": "2026-12-02T19:19:17.000Z",
+            "Public": false,
+            "Architecture": "x86_64",
+            "ImageType": "machine"
+        }
+    ]
+}

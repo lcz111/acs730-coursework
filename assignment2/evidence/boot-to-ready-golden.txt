@@ -1,0 +1,11 @@
+Golden AMI Instance ID: HOST-GOLDEN-TEST
+Golden AMI Public IP: [REDACTED-PUBLIC-IP-3]
+Golden AMI Launch Time: 2026-12-02T18:00:53+00:00
+Golden AMI HTTP Ready: 2026-12-02T18:01:06Z
+Golden AMI HTTP Status: 200
+Golden AMI Elapsed: 13 seconds
+
+Measurement methodology:
+Start: EC2 LaunchTime.
+End: First observed HTTP 200 response with expected page content.
+Source: Original boot-time-comparison.txt recorded during testing.

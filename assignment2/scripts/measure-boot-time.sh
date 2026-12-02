@@ -6,10 +6,10 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 export AWS_DEFAULT_REGION=us-east-1
 export AWS_PAGER=""
 
-GOLDEN_AMI="ami-0e61dfbbc47451896"
-BASE_AMI="ami-000d209a4fc9822c4"
-SUBNET="subnet-09c8a9a97c31f50e8"
-SG="sg-0a3f4e43389c4a91a"
+GOLDEN_AMI="${GOLDEN_AMI:?Set GOLDEN_AMI to an available Golden AMI ID}"
+BASE_AMI="${BASE_AMI:?Set BASE_AMI to the base AMI ID}"
+SUBNET="${SUBNET:?Set SUBNET to the target subnet ID}"
+SG="${SG:?Set SG to the active Terraform security group ID}"
 
 get_instance_field() {
     aws ec2 describe-instances \

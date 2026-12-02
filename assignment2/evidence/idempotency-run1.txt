@@ -3,31 +3,31 @@
 PLAY [Configure Assignment 2 web servers] **************************************
 
 TASK [Gathering Facts] *********************************************************
-ok: [i-0a7f7f400019af564]
+ok: [HOST-IDEMPOTENCY]
 
 TASK [webserver : Install Python] **********************************************
-ok: [i-0a7f7f400019af564]
+ok: [HOST-IDEMPOTENCY]
 
 TASK [webserver : Create dedicated web service group] **************************
-changed: [i-0a7f7f400019af564]
+changed: [HOST-IDEMPOTENCY]
 
 TASK [webserver : Create dedicated web service user] ***************************
-changed: [i-0a7f7f400019af564]
+changed: [HOST-IDEMPOTENCY]
 
 TASK [webserver : Create web application directory] ****************************
-changed: [i-0a7f7f400019af564]
+changed: [HOST-IDEMPOTENCY]
 
 TASK [webserver : Deploy web page from Jinja2 template] ************************
-changed: [i-0a7f7f400019af564]
+changed: [HOST-IDEMPOTENCY]
 
 TASK [webserver : Deploy systemd web service] **********************************
-changed: [i-0a7f7f400019af564]
+changed: [HOST-IDEMPOTENCY]
 
 TASK [webserver : Enable and start web service] ********************************
-changed: [i-0a7f7f400019af564]
+changed: [HOST-IDEMPOTENCY]
 
 RUNNING HANDLER [webserver : Restart web service] ******************************
-changed: [i-0a7f7f400019af564]
+changed: [HOST-IDEMPOTENCY]
 
 PLAY RECAP *********************************************************************
-i-0a7f7f400019af564        : ok=9    changed=7    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+HOST-IDEMPOTENCY        : ok=9    changed=7    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0

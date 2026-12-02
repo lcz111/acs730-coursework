@@ -1,0 +1,99 @@
+==> amazon-ebs.webserver: Prevalidating any provided VPC information
+==> amazon-ebs.webserver: Prevalidating AMI Name: acs730-a2-golden-webserver-20261202174618
+==> amazon-ebs.webserver: Found Image ID: ami-000d209a4fc9822c4
+==> amazon-ebs.webserver: Creating temporary keypair: packer_6b10596a-23bb-5024-72ce-d2278ce90c88
+==> amazon-ebs.webserver: Launching a source AWS instance...
+==> amazon-ebs.webserver: Adding tag: "Assignment": "assignment2"
+==> amazon-ebs.webserver: Adding tag: "Course": "ACS730"
+==> amazon-ebs.webserver: Adding tag: "Name": "acs730-a2-packer-builder"
+==> amazon-ebs.webserver: Adding tag: "Role": "packer-builder"
+==> amazon-ebs.webserver: changing public IP address config to true for instance on subnet "subnet-09c8a9a97c31f50e8"
+==> amazon-ebs.webserver: Instance ID: HOST-PACKER-ORIGINAL
+==> amazon-ebs.webserver: Waiting for instance (HOST-PACKER-ORIGINAL) to become ready...
+==> amazon-ebs.webserver: Using SSH communicator to connect: localhost
+==> amazon-ebs.webserver: Waiting for SSH to become available...
+[REDACTED: potentially sensitive information]
+[REDACTED: potentially sensitive information]
+[REDACTED: potentially sensitive information]
+==> amazon-ebs.webserver: Waiting for connections...
+[REDACTED: potentially sensitive information]
+==> amazon-ebs.webserver: Connected to SSH!
+==> amazon-ebs.webserver: Provisioning with Ansible...
+==> amazon-ebs.webserver: Setting up proxy adapter for Ansible....
+==> amazon-ebs.webserver: Executing Ansible: ansible-playbook -e packer_build_name="webserver" -e packer_builder_type=amazon-ebs --ssh-extra-args '-o IdentitiesOnly=yes' -e ansible_ssh_private_key_file=/tmp/ansible-key3528806228 -i /tmp/packer-provisioner-ansible2858034115 /home/chengze/acs730-coursework/assignment2/packer/packer-playbook.yml
+==> amazon-ebs.webserver:
+==> amazon-ebs.webserver: PLAY [Configure Golden AMI web server] *****************************************
+==> amazon-ebs.webserver:
+==> amazon-ebs.webserver: TASK [Gathering Facts] *********************************************************
+==> amazon-ebs.webserver: [WARNING]: sftp transfer mechanism failed on [127.0.0.1]. Use ANSIBLE_DEBUG=1
+==> amazon-ebs.webserver: to see detailed information
+==> amazon-ebs.webserver: [WARNING]: scp transfer mechanism failed on [127.0.0.1]. Use ANSIBLE_DEBUG=1 to
+==> amazon-ebs.webserver: see detailed information
+==> amazon-ebs.webserver: [WARNING]: Platform linux on host default is using the discovered Python
+==> amazon-ebs.webserver: interpreter at /usr/bin/python3.9, but future installation of another Python
+==> amazon-ebs.webserver: interpreter could change the meaning of that path. See
+==> amazon-ebs.webserver: https://docs.ansible.com/ansible-
+==> amazon-ebs.webserver: ok: [default]
+==> amazon-ebs.webserver: core/2.18/reference_appendices/interpreter_discovery.html for more information.
+==> amazon-ebs.webserver:
+==> amazon-ebs.webserver: TASK [webserver : Install Python] **********************************************
+==> amazon-ebs.webserver: ok: [default]
+==> amazon-ebs.webserver:
+==> amazon-ebs.webserver: TASK [webserver : Create dedicated web service group] **************************
+==> amazon-ebs.webserver: changed: [default]
+==> amazon-ebs.webserver:
+==> amazon-ebs.webserver: TASK [webserver : Create dedicated web service user] ***************************
+==> amazon-ebs.webserver: changed: [default]
+==> amazon-ebs.webserver:
+==> amazon-ebs.webserver: TASK [webserver : Create web application directory] ****************************
+==> amazon-ebs.webserver: changed: [default]
+==> amazon-ebs.webserver:
+==> amazon-ebs.webserver: TASK [webserver : Deploy web page from Jinja2 template] ************************
+==> amazon-ebs.webserver: changed: [default]
+==> amazon-ebs.webserver:
+==> amazon-ebs.webserver: TASK [webserver : Deploy systemd web service] **********************************
+==> amazon-ebs.webserver: changed: [default]
+==> amazon-ebs.webserver:
+==> amazon-ebs.webserver: TASK [webserver : Enable and start web service] ********************************
+==> amazon-ebs.webserver: changed: [default]
+==> amazon-ebs.webserver:
+==> amazon-ebs.webserver: RUNNING HANDLER [webserver : Restart web service] ******************************
+==> amazon-ebs.webserver: changed: [default]
+==> amazon-ebs.webserver:
+==> amazon-ebs.webserver: PLAY RECAP *********************************************************************
+==> amazon-ebs.webserver: default                    : ok=9    changed=7    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+==> amazon-ebs.webserver:
+==> amazon-ebs.webserver: Stopping the source instance...
+==> amazon-ebs.webserver: Stopping instance
+==> amazon-ebs.webserver: Waiting for the instance to stop...
+[REDACTED: potentially sensitive information]
+==> amazon-ebs.webserver: Creating AMI acs730-a2-golden-webserver-20261202174618 from instance HOST-PACKER-ORIGINAL
+==> amazon-ebs.webserver: Attaching run tags to AMI...
+==> amazon-ebs.webserver: AMI: ami-0e61dfbbc47451896
+==> amazon-ebs.webserver: Waiting for AMI to become ready...
+==> amazon-ebs.webserver: Skipping Enable AMI deprecation...
+==> amazon-ebs.webserver: Skipping Enable AMI deregistration protection...
+==> amazon-ebs.webserver: Adding tags to AMI (ami-0e61dfbbc47451896)...
+==> amazon-ebs.webserver: Tagging snapshot: snap-07644afb039a3550c
+==> amazon-ebs.webserver: Creating AMI tags
+==> amazon-ebs.webserver: Adding tag: "Name": "acs730-a2-golden-webserver"
+==> amazon-ebs.webserver: Adding tag: "Role": "golden-webserver"
+==> amazon-ebs.webserver: Adding tag: "Assignment": "assignment2"
+==> amazon-ebs.webserver: Adding tag: "Course": "ACS730"
+==> amazon-ebs.webserver: Adding tag: "Managed": "packer"
+==> amazon-ebs.webserver: Creating snapshot tags
+==> amazon-ebs.webserver: Adding tag: "Managed": "packer"
+==> amazon-ebs.webserver: Adding tag: "Assignment": "assignment2"
+==> amazon-ebs.webserver: Adding tag: "Course": "ACS730"
+==> amazon-ebs.webserver: Terminating the source AWS instance...
+==> amazon-ebs.webserver: Cleaning up any extra volumes...
+==> amazon-ebs.webserver: No volumes to clean up, skipping
+==> amazon-ebs.webserver: Deleting temporary keypair...
+Build 'amazon-ebs.webserver' finished after 5 minutes 34 seconds.
+
+==> Wait completed after 5 minutes 34 seconds
+
+==> Builds finished. The artifacts of successful builds are:
+--> amazon-ebs.webserver: AMIs were created:
+us-east-1: ami-0e61dfbbc47451896
+
