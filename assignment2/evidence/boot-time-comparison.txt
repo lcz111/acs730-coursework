@@ -1,0 +1,215 @@
+========================================
+ACS730 Assignment 2 - Boot Comparison
+Test Date: 2026-12-02T17:58:58Z
+========================================
+
+=== Method A: Terraform + Ansible ===
+data.aws_ami.amazon_linux_2023: Reading...
+aws_security_group.web: Refreshing state... [id=sg-0a3f4e43389c4a91a]
+data.aws_ami.amazon_linux_2023: Read complete after 1s [id=ami-000d209a4fc9822c4]
+aws_instance.web: Refreshing state... [id=i-0a7f7f400019af564]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+-/+ destroy and then create replacement
+
+Terraform will perform the following actions:
+
+  # aws_instance.web will be replaced, as requested
+-/+ resource "aws_instance" "web" {
+      ~ arn                                  = "arn:aws:ec2:us-east-1:195356629135:instance/i-0a7f7f400019af564" -> (known after apply)
+      ~ availability_zone                    = "us-east-1d" -> (known after apply)
+      ~ cpu_core_count                       = 1 -> (known after apply)
+      ~ cpu_threads_per_core                 = 2 -> (known after apply)
+      ~ disable_api_stop                     = false -> (known after apply)
+      ~ disable_api_termination              = false -> (known after apply)
+      ~ ebs_optimized                        = false -> (known after apply)
+      + enable_primary_ipv6                  = (known after apply)
+      - hibernation                          = false -> null
+      + host_id                              = (known after apply)
+      + host_resource_group_arn              = (known after apply)
+      ~ id                                   = "i-0a7f7f400019af564" -> (known after apply)
+      ~ instance_initiated_shutdown_behavior = "stop" -> (known after apply)
+      + instance_lifecycle                   = (known after apply)
+      ~ instance_state                       = "running" -> (known after apply)
+      ~ ipv6_address_count                   = 0 -> (known after apply)
+      ~ ipv6_addresses                       = [] -> (known after apply)
+      + key_name                             = (known after apply)
+      ~ monitoring                           = false -> (known after apply)
+      + outpost_arn                          = (known after apply)
+      + password_data                        = (known after apply)
+      + placement_group                      = (known after apply)
+      ~ placement_partition_number           = 0 -> (known after apply)
+      ~ primary_network_interface_id         = "eni-0fb22da533d73e2e2" -> (known after apply)
+      ~ private_dns                          = "ip-172-31-38-214.ec2.internal" -> (known after apply)
+      ~ private_ip                           = "172.31.38.214" -> (known after apply)
+      ~ public_dns                           = "ec2-35-153-159-0.compute-1.amazonaws.com" -> (known after apply)
+      ~ public_ip                            = "35.153.159.0" -> (known after apply)
+      ~ secondary_private_ips                = [] -> (known after apply)
+      ~ security_groups                      = [
+          - "acs730-a2-web-20261202161538454300000001",
+        ] -> (known after apply)
+      + spot_instance_request_id             = (known after apply)
+        tags                                 = {
+            "Name" = "acs730-a2-web"
+            "Role" = "web"
+        }
+      ~ tenancy                              = "default" -> (known after apply)
+      + user_data                            = (known after apply)
+      + user_data_base64                     = (known after apply)
+        # (10 unchanged attributes hidden)
+
+      ~ capacity_reservation_specification (known after apply)
+      - capacity_reservation_specification {
+          - capacity_reservation_preference = "open" -> null
+        }
+
+      ~ cpu_options (known after apply)
+      - cpu_options {
+          - core_count       = 1 -> null
+          - threads_per_core = 2 -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - credit_specification {
+          - cpu_credits = "unlimited" -> null
+        }
+
+      ~ ebs_block_device (known after apply)
+
+      ~ enclave_options (known after apply)
+      - enclave_options {
+          - enabled = false -> null
+        }
+
+      ~ ephemeral_block_device (known after apply)
+
+      ~ instance_market_options (known after apply)
+
+      ~ maintenance_options (known after apply)
+      - maintenance_options {
+          - auto_recovery = "default" -> null
+        }
+
+      ~ metadata_options {
+          ~ http_put_response_hop_limit = 2 -> (known after apply)
+          ~ instance_metadata_tags      = "disabled" -> (known after apply)
+            # (3 unchanged attributes hidden)
+        }
+
+      ~ network_interface (known after apply)
+
+      ~ private_dns_name_options (known after apply)
+      - private_dns_name_options {
+          - enable_resource_name_dns_a_record    = false -> null
+          - enable_resource_name_dns_aaaa_record = false -> null
+          - hostname_type                        = "ip-name" -> null
+        }
+
+      ~ root_block_device (known after apply)
+      - root_block_device {
+          - delete_on_termination = true -> null
+          - device_name           = "/dev/xvda" -> null
+          - encrypted             = false -> null
+          - iops                  = 3000 -> null
+          - tags                  = {
+              - "Assignment" = "assignment2"
+              - "Course"     = "ACS730"
+              - "Managed"    = "terraform"
+            } -> null
+          - tags_all              = {
+              - "Assignment" = "assignment2"
+              - "Course"     = "ACS730"
+              - "Managed"    = "terraform"
+            } -> null
+          - throughput            = 125 -> null
+          - volume_id             = "vol-04adb3fc81888c43d" -> null
+          - volume_size           = 8 -> null
+          - volume_type           = "gp3" -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+Plan: 1 to add, 0 to change, 1 to destroy.
+
+Changes to Outputs:
+  ~ instance_id = "i-0a7f7f400019af564" -> (known after apply)
+  ~ public_ip   = "35.153.159.0" -> (known after apply)
+  ~ web_url     = "http://35.153.159.0" -> (known after apply)
+aws_instance.web: Destroying... [id=i-0a7f7f400019af564]
+aws_instance.web: Still destroying... [id=i-0a7f7f400019af564, 00m10s elapsed]
+aws_instance.web: Still destroying... [id=i-0a7f7f400019af564, 00m20s elapsed]
+aws_instance.web: Destruction complete after 20s
+aws_instance.web: Creating...
+aws_instance.web: Still creating... [00m14s elapsed]
+aws_instance.web: Creation complete after 16s [id=i-0d9c497aae42dd964]
+
+Apply complete! Resources: 1 added, 0 changed, 1 destroyed.
+
+Outputs:
+
+instance_id = "i-0d9c497aae42dd964"
+public_ip = "54.164.205.145"
+web_url = "http://54.164.205.145"
+Terraform Instance: i-0d9c497aae42dd964
+SSM Online: i-0d9c497aae42dd964
+[WARNING]: Found variable using reserved name: tags
+
+PLAY [Configure Assignment 2 web servers] **************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [i-0d9c497aae42dd964]
+
+TASK [webserver : Install Python] **********************************************
+ok: [i-0d9c497aae42dd964]
+
+TASK [webserver : Create dedicated web service group] **************************
+changed: [i-0d9c497aae42dd964]
+
+TASK [webserver : Create dedicated web service user] ***************************
+changed: [i-0d9c497aae42dd964]
+
+TASK [webserver : Create web application directory] ****************************
+changed: [i-0d9c497aae42dd964]
+
+TASK [webserver : Deploy web page from Jinja2 template] ************************
+changed: [i-0d9c497aae42dd964]
+
+TASK [webserver : Deploy systemd web service] **********************************
+changed: [i-0d9c497aae42dd964]
+
+TASK [webserver : Enable and start web service] ********************************
+changed: [i-0d9c497aae42dd964]
+
+RUNNING HANDLER [webserver : Restart web service] ******************************
+changed: [i-0d9c497aae42dd964]
+
+PLAY RECAP *********************************************************************
+i-0d9c497aae42dd964        : ok=9    changed=7    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+
+Terraform+Ansible Instance ID: i-0d9c497aae42dd964
+Terraform+Ansible Public IP: 54.164.205.145
+Terraform+Ansible Launch Time: 2026-12-02T17:59:27+00:00
+Terraform+Ansible HTTP Ready: 2026-12-02T18:00:51Z
+Terraform+Ansible HTTP Status: 200
+Terraform+Ansible Elapsed: 84 seconds
+
+=== Method B: Golden AMI ===
+Golden Instance: i-07eb7c5f28ef7ad7a
+Golden AMI Instance ID: i-07eb7c5f28ef7ad7a
+Golden AMI Public IP: 13.220.224.219
+Golden AMI Launch Time: 2026-12-02T18:00:53+00:00
+Golden AMI HTTP Ready: 2026-12-02T18:01:06Z
+Golden AMI HTTP Status: 200
+Golden AMI Elapsed: 13 seconds
+
+========================================
+FINAL RESULTS
+========================================
+Terraform + Ansible: 84 seconds
+Golden AMI:          13 seconds
+Time saved:          71 seconds
+Time reduction: 84.52%
+Terraform Instance ID: i-0d9c497aae42dd964
+Golden Instance ID: i-07eb7c5f28ef7ad7a
+========================================

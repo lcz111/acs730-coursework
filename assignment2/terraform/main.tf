@@ -71,6 +71,7 @@ resource "aws_security_group" "web" {
 resource "aws_instance" "web" {
   ami                         = data.aws_ami.amazon_linux_2023.id
   instance_type               = "t3.micro"
+  subnet_id                   = "subnet-09c8a9a97c31f50e8"
   iam_instance_profile        = "LabInstanceProfile"
   associate_public_ip_address = true
 

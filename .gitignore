@@ -23,3 +23,5 @@ packer_cache/
 *.tfstate.*
 tfplan
 crash.log
+*:Zone.Identifier
+assignment2/evidence/packer-build.txt
