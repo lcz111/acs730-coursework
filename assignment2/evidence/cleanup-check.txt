@@ -1,8 +1,6 @@
 
 == EC2 instances
    HOST-WORKSTATION  running  t3.small  acs730-workstation   (your workstation -- keep this)
-   HOST-REDEPLOYED  running  t3.micro  acs730-a2-web
-      -> aws ec2 terminate-instances --instance-ids HOST-REDEPLOYED
 
 == Your AMIs (and their snapshots)
 
@@ -13,10 +11,7 @@
 == Non-default security groups
    sg-076e95b182db6d659  launch-wizard-1
       -> aws ec2 delete-security-group --group-id sg-076e95b182db6d659
-   sg-0c904c3de20cd731d  acs730-a2-web-20261202190903113300000001
-      -> aws ec2 delete-security-group --group-id sg-0c904c3de20cd731d
 
 == Terraform state files that still track resources
 
 Review the items above. This script deleted nothing.
-

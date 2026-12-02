@@ -281,33 +281,68 @@ provisions instances from the resulting image.
 
 ## 9. Cleanup
 
-All dedicated Assignment 2 infrastructure was cleaned up
-after deployment testing and evidence collection.
+All dedicated Assignment 2 infrastructure was removed
+after the final successful deployment and evidence collection.
 
 | Resource | Resource ID | Final Status |
 |---|---|---|
-| Terraform EC2 | HOST-ANSIBLE-TEST | Terminated |
-| Golden AMI EC2 | HOST-GOLDEN-TEST | Terminated |
-| Security Group | sg-0a3f4e43389c4a91a | Deleted |
-| Golden AMI | ami-0e61dfbbc47451896 | Deregistered |
-| EBS Snapshot | snap-07644afb039a3550c | Deleted |
+| Original Terraform EC2 | HOST-ANSIBLE-TEST | Terminated |
+| Golden AMI test EC2 | HOST-GOLDEN-TEST | Terminated |
+| Redeployed Terraform EC2 | HOST-REDEPLOYED | Terminated |
+| Original Security Group | sg-0a3f4e43389c4a91a | Deleted |
+| Final Security Group | sg-0c904c3de20cd731d | Deleted |
+| Original Golden AMI | ami-0e61dfbbc47451896 | Deregistered |
+| Original Snapshot | snap-07644afb039a3550c | Deleted |
+| Supplementary Golden AMI | ami-003dc328bc220ed6f | Deregistered |
+| Supplementary Snapshot | snap-0d44cc513b73187f2 | Deleted |
 
-Terraform destroy successfully removed two managed resources.
-The Terraform state was verified to be empty.
+The final Terraform destroy successfully removed two
+managed resources. Terraform state list returned no resources.
 
 AWS CLI verification confirmed that no active Assignment 2
 EC2 instances, tagged security groups, AMIs, snapshots,
 or tagged EBS volumes remained.
 
-Shared infrastructure, including the existing S3 state bucket,
-VPC, subnet, and IAM instance profile, was preserved.
+The course cleanup-check.sh script was also executed.
+It reported no owned AMIs, snapshots, unattached volumes,
+or additional running EC2 instances beyond the existing
+course workstation.
 
-The AMI and security group IDs in the experimental configuration
-are specific to this lab execution. Future executions require
-updated resource IDs and a newly built Golden AMI.
+The existing launch-wizard-1 security group was preserved
+because it was not identified as an Assignment 2 resource.
 
-Evidence: [cleanup.txt](evidence/cleanup.txt)
+Shared infrastructure, including the workstation, S3 state
+bucket, VPC, subnet, and IAM instance profile, was preserved.
 
+### Final Pipeline Verification
+
+The final deployment workflow (Run 46956653564) initially
+failed during Terraform initialization because the previous
+AWS Learner Lab session was explicitly denied access.
+
+After restarting the lab session and refreshing the temporary
+AWS credentials and GitHub environment secrets, the same
+workflow completed successfully.
+
+The final successful deployment was verified before cleanup.
+
+### Reproducibility
+
+The Packer security group and boot-time measurement resource
+identifiers are now runtime input parameters.
+
+The parameterized measurement script passed Bash syntax
+validation. The original measured results were retained
+without performing another timing experiment.
+
+Future executions require valid AWS session credentials,
+an active Terraform security group, and a newly built AMI.
+
+Evidence:
+
+- [Cleanup execution](evidence/cleanup.txt)
+- [Final cleanup check](evidence/cleanup-check.txt)
+- [Successful final pipeline](https://github.com/lcz111/acs730-coursework/actions/runs/46956653564)
 
 ### Evidence Redaction
 

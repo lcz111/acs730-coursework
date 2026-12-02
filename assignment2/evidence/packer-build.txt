@@ -96,4 +96,3 @@ Build 'amazon-ebs.webserver' finished after 4 minutes 37 seconds.
 ==> Builds finished. The artifacts of successful builds are:
 --> amazon-ebs.webserver: AMIs were created:
 us-east-1: ami-003dc328bc220ed6f
-
