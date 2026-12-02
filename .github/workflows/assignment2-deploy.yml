@@ -1,0 +1,142 @@
+name: Assignment 2 Terraform and Ansible Deployment
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'assignment2/**'
+      - '!assignment2/evidence/**'
+      - '!assignment2/REPORT.md'
+      - '!assignment2/README.md'
+      - '.github/workflows/assignment2-deploy.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: assignment2-deployment
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy and Configure Web Server
+    runs-on: ubuntu-latest
+    environment: assignment2
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure AWS session credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.10.3
+          terraform_wrapper: false
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Ansible and AWS dependencies
+        run: |
+          python -m pip install ansible-core==2.18.20 boto3 botocore
+          ansible-galaxy collection install \
+            -r assignment2/ansible/requirements.yml
+
+      - name: Install AWS Session Manager Plugin
+        run: |
+          curl -fsSL \
+            https://s3.amazonaws.com/session-manager-downloads/plugin/latest/ubuntu_64bit/session-manager-plugin.deb \
+            -o /tmp/session-manager-plugin.deb
+          sudo dpkg -i /tmp/session-manager-plugin.deb
+          session-manager-plugin --version
+
+      - name: Terraform Init
+        working-directory: assignment2/terraform
+        run: terraform init -input=false
+
+      - name: Terraform Format Check
+        working-directory: assignment2/terraform
+        run: terraform fmt -check -recursive
+
+      - name: Terraform Validate
+        working-directory: assignment2/terraform
+        run: terraform validate
+
+      - name: Terraform Plan
+        working-directory: assignment2/terraform
+        run: terraform plan -input=false -no-color -out=tfplan
+
+      - name: Terraform Apply
+        working-directory: assignment2/terraform
+        run: terraform apply -input=false -no-color tfplan
+
+      - name: Wait for SSM Online
+        working-directory: assignment2/terraform
+        run: |
+          INSTANCE_ID=$(terraform output -raw instance_id)
+
+          for attempt in $(seq 1 40); do
+            STATUS=$(aws ssm describe-instance-information \
+              --filters "Key=InstanceIds,Values=$INSTANCE_ID" \
+              --query 'InstanceInformationList[0].PingStatus' \
+              --output text)
+
+            echo "Attempt $attempt: SSM status = $STATUS"
+
+            if [ "$STATUS" = "Online" ]; then
+              echo "Instance is ready for Ansible."
+              exit 0
+            fi
+
+            sleep 15
+          done
+
+          echo "ERROR: Instance did not become SSM Online."
+          exit 1
+
+      - name: Verify Ansible Dynamic Inventory
+        working-directory: assignment2/ansible
+        run: |
+          ansible-inventory --graph
+          INSTANCE_ID=$(terraform -chdir=../terraform output -raw instance_id)
+          ansible-inventory --graph role_web | grep -F "$INSTANCE_ID"
+
+      - name: Configure Web Server via Ansible SSM
+        working-directory: assignment2/ansible
+        run: |
+          ansible-playbook site.yml
+
+      - name: Verify HTTP Health Check
+        working-directory: assignment2/terraform
+        run: |
+          WEB_URL=$(terraform output -raw web_url)
+
+          for attempt in $(seq 1 12); do
+            if curl --fail --silent --show-error \
+              --max-time 10 "$WEB_URL" \
+              -o /tmp/assignment2-web.html; then
+
+              if grep -q "ACS730 Assignment 2" /tmp/assignment2-web.html; then
+                echo "Web server health check passed."
+                exit 0
+              fi
+            fi
+
+            sleep 5
+          done
+
+          echo "ERROR: Web server health check failed."
+          exit 1

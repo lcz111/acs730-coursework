@@ -1,0 +1,53 @@
+---
+- name: Install Python
+  ansible.builtin.dnf:
+    name: python3
+    state: present
+
+- name: Create dedicated web service group
+  ansible.builtin.group:
+    name: "{{ webserver_group }}"
+    system: true
+    state: present
+
+- name: Create dedicated web service user
+  ansible.builtin.user:
+    name: "{{ webserver_user }}"
+    group: "{{ webserver_group }}"
+    system: true
+    shell: /sbin/nologin
+    create_home: true
+    home: "{{ webserver_home }}"
+    state: present
+
+- name: Create web application directory
+  ansible.builtin.file:
+    path: "{{ webserver_directory }}"
+    state: directory
+    owner: "{{ webserver_user }}"
+    group: "{{ webserver_group }}"
+    mode: "0755"
+
+- name: Deploy web page from Jinja2 template
+  ansible.builtin.template:
+    src: index.html.j2
+    dest: "{{ webserver_directory }}/index.html"
+    owner: "{{ webserver_user }}"
+    group: "{{ webserver_group }}"
+    mode: "0644"
+
+- name: Deploy systemd web service
+  ansible.builtin.template:
+    src: acs730web.service.j2
+    dest: "/etc/systemd/system/{{ webserver_service_name }}.service"
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Restart web service
+
+- name: Enable and start web service
+  ansible.builtin.systemd_service:
+    name: "{{ webserver_service_name }}"
+    enabled: true
+    state: started
+    daemon_reload: true

@@ -1,0 +1,20 @@
+---
+plugin: amazon.aws.aws_ec2
+
+regions:
+  - us-east-1
+
+filters:
+  instance-state-name: running
+  tag:Course: ACS730
+  tag:Assignment: assignment2
+  tag:Role: web
+
+hostnames:
+  - instance-id
+
+keyed_groups:
+  - key: ec2_tags.Role
+    prefix: role
+
+strict: true

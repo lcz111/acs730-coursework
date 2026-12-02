@@ -1,0 +1,9 @@
+---
+webserver_user: acs730web
+webserver_group: acs730web
+webserver_port: 80
+webserver_home: /opt/acs730web
+webserver_directory: /opt/acs730web/site
+webserver_service_name: acs730web
+webserver_title: "ACS730 Assignment 2"
+webserver_message: "Web server configured successfully using Ansible."

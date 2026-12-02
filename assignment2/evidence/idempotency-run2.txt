@@ -1,0 +1,30 @@
+[WARNING]: Found variable using reserved name: tags
+
+PLAY [Configure Assignment 2 web servers] **************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [i-0a7f7f400019af564]
+
+TASK [webserver : Install Python] **********************************************
+ok: [i-0a7f7f400019af564]
+
+TASK [webserver : Create dedicated web service group] **************************
+ok: [i-0a7f7f400019af564]
+
+TASK [webserver : Create dedicated web service user] ***************************
+ok: [i-0a7f7f400019af564]
+
+TASK [webserver : Create web application directory] ****************************
+ok: [i-0a7f7f400019af564]
+
+TASK [webserver : Deploy web page from Jinja2 template] ************************
+ok: [i-0a7f7f400019af564]
+
+TASK [webserver : Deploy systemd web service] **********************************
+ok: [i-0a7f7f400019af564]
+
+TASK [webserver : Enable and start web service] ********************************
+ok: [i-0a7f7f400019af564]
+
+PLAY RECAP *********************************************************************
+i-0a7f7f400019af564        : ok=8    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
