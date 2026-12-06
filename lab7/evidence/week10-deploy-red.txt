@@ -1,0 +1,13 @@
+deploy	Wait for the rollout, and fail the job if it does not finish	﻿2026-12-06T04:44:08.4609932Z ##[group]Run kubectl -n "$NS" rollout status "deployment/$DEPLOYMENT" --timeout=120s
+deploy	Wait for the rollout, and fail the job if it does not finish	2026-12-06T04:44:08.4621523Z ^[[36;1mkubectl -n "$NS" rollout status "deployment/$DEPLOYMENT" --timeout=120s^[[0m
+deploy	Wait for the rollout, and fail the job if it does not finish	2026-12-06T04:44:08.4633421Z shell: /usr/bin/bash -e {0}
+deploy	Wait for the rollout, and fail the job if it does not finish	2026-12-06T04:44:08.4635819Z env:
+deploy	Wait for the rollout, and fail the job if it does not finish	2026-12-06T04:44:08.4637936Z   CLUSTER: acs730
+deploy	Wait for the rollout, and fail the job if it does not finish	2026-12-06T04:44:08.4640211Z   NS: lab7
+deploy	Wait for the rollout, and fail the job if it does not finish	2026-12-06T04:44:08.4642103Z   DEPLOYMENT: acs730-lab4
+deploy	Wait for the rollout, and fail the job if it does not finish	2026-12-06T04:44:08.4644353Z   KUBECONFIG: /home/ec2-user/.kube/lab7-deployer.conf
+deploy	Wait for the rollout, and fail the job if it does not finish	2026-12-06T04:44:08.4646834Z ##[endgroup]
+deploy	Wait for the rollout, and fail the job if it does not finish	2026-12-06T04:44:08.6715538Z Waiting for deployment "acs730-lab4" rollout to finish: 0 out of 2 new replicas have been updated...
+deploy	Wait for the rollout, and fail the job if it does not finish	2026-12-06T04:44:08.6722446Z Waiting for deployment "acs730-lab4" rollout to finish: 1 out of 2 new replicas have been updated...
+deploy	Wait for the rollout, and fail the job if it does not finish	2026-12-06T04:46:08.6256621Z error: timed out waiting for the condition
+deploy	Wait for the rollout, and fail the job if it does not finish	2026-12-06T04:46:08.6296844Z ##[error]Process completed with exit code 1.
