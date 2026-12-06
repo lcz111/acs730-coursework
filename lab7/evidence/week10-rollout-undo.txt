@@ -1,0 +1,24 @@
+=== history ===
+deployment.apps/acs730-lab4 
+REVISION  CHANGE-CAUSE
+1         <none>
+2         <none>
+4         <none>
+5         <none>
+7         <none>
+8         <none>
+9         <none>
+
+=== rollback target ===
+Rolled back to last healthy revision 6
+=== after undo ===
+NAME          READY   UP-TO-DATE   AVAILABLE   AGE
+acs730-lab4   2/2     2            2           143m
+NAME                          READY   STATUS    RESTARTS   AGE
+acs730-lab4-6d4fb94cb-tbrw9   1/1     Running   0          24m
+acs730-lab4-6d4fb94cb-xhp2t   1/1     Running   0          24m
+=== readiness probe ===
+/healthz
+=== health check ===
+{"status":"ok","version":"v1"}
+
