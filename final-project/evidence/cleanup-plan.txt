@@ -1,0 +1,421 @@
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # module.web.aws_cloudwatch_metric_alarm.cpu_high[0] will be destroyed
+  - resource "aws_cloudwatch_metric_alarm" "cpu_high" {
+      - actions_enabled                       = true -> null
+      - alarm_actions                         = [] -> null
+      - alarm_description                     = "EC2 average CPU utilization exceeds 80 percent" -> null
+      - alarm_name                            = "acs730-final-chengzeli-dev-cpu-high" -> null
+      - arn                                   = "arn:aws:cloudwatch:us-east-1:195356629135:alarm:acs730-final-chengzeli-dev-cpu-high" -> null
+      - comparison_operator                   = "GreaterThanThreshold" -> null
+      - datapoints_to_alarm                   = 2 -> null
+      - dimensions                            = {
+          - "InstanceId" = "i-09f879c35291073f5"
+        } -> null
+      - evaluation_periods                    = 2 -> null
+      - id                                    = "acs730-final-chengzeli-dev-cpu-high" -> null
+      - insufficient_data_actions             = [] -> null
+      - metric_name                           = "CPUUtilization" -> null
+      - namespace                             = "AWS/EC2" -> null
+      - ok_actions                            = [] -> null
+      - period                                = 300 -> null
+      - statistic                             = "Average" -> null
+      - tags                                  = {
+          - "Assignment"  = "assignment1"
+          - "Course"      = "ACS730"
+          - "Environment" = "dev"
+          - "Managed"     = "terraform"
+          - "Owner"       = "chengzeli"
+        } -> null
+      - tags_all                              = {
+          - "Assignment"  = "assignment1"
+          - "Course"      = "ACS730"
+          - "Environment" = "dev"
+          - "Managed"     = "terraform"
+          - "Owner"       = "chengzeli"
+        } -> null
+      - threshold                             = 80 -> null
+      - treat_missing_data                    = "missing" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.web.aws_instance.web[0] will be destroyed
+  - resource "aws_instance" "web" {
+      - ami                                  = "ami-0590dd8431f7aba1d" -> null
+      - arn                                  = "arn:aws:ec2:us-east-1:195356629135:instance/i-09f879c35291073f5" -> null
+      - associate_public_ip_address          = true -> null
+      - availability_zone                    = "us-east-1a" -> null
+      - cpu_core_count                       = 1 -> null
+      - cpu_threads_per_core                 = 2 -> null
+      - disable_api_stop                     = false -> null
+      - disable_api_termination              = false -> null
+      - ebs_optimized                        = false -> null
+      - get_password_data                    = false -> null
+      - hibernation                          = false -> null
+      - iam_instance_profile                 = "LabInstanceProfile" -> null
+      - id                                   = "i-09f879c35291073f5" -> null
+      - instance_initiated_shutdown_behavior = "stop" -> null
+      - instance_state                       = "running" -> null
+      - instance_type                        = "t3.micro" -> null
+      - ipv6_address_count                   = 0 -> null
+      - ipv6_addresses                       = [] -> null
+      - monitoring                           = false -> null
+      - placement_partition_number           = 0 -> null
+      - primary_network_interface_id         = "eni-051dda9f594369ea1" -> null
+      - private_dns                          = "ip-10-50-1-200.ec2.internal" -> null
+      - private_ip                           = "10.50.1.200" -> null
+      - public_dns                           = "ec2-32-195-69-2.compute-1.amazonaws.com" -> null
+      - public_ip                            = "32.195.69.2" -> null
+      - secondary_private_ips                = [] -> null
+      - security_groups                      = [] -> null
+      - source_dest_check                    = true -> null
+      - subnet_id                            = "subnet-029d57c4ab1ac89cf" -> null
+      - tags                                 = {
+          - "Assignment"  = "assignment1"
+          - "Course"      = "ACS730"
+          - "Environment" = "dev"
+          - "Managed"     = "terraform"
+          - "Name"        = "acs730-final-chengzeli-dev-web-1"
+          - "Owner"       = "chengzeli"
+        } -> null
+      - tags_all                             = {
+          - "Assignment"  = "assignment1"
+          - "Course"      = "ACS730"
+          - "Environment" = "dev"
+          - "Managed"     = "terraform"
+          - "Name"        = "acs730-final-chengzeli-dev-web-1"
+          - "Owner"       = "chengzeli"
+        } -> null
+      - tenancy                              = "default" -> null
+      - user_data                            = "1a090f7702a3137dd08fb51cfd3dba92f36ece28" -> null
+      - user_data_replace_on_change          = false -> null
+      - vpc_security_group_ids               = [
+          - "sg-00e75c2d59005e5e0",
+        ] -> null
+        # (7 unchanged attributes hidden)
+
+      - capacity_reservation_specification {
+          - capacity_reservation_preference = "open" -> null
+        }
+
+      - cpu_options {
+          - core_count       = 1 -> null
+          - threads_per_core = 2 -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - credit_specification {
+          - cpu_credits = "unlimited" -> null
+        }
+
+      - enclave_options {
+          - enabled = false -> null
+        }
+
+      - maintenance_options {
+          - auto_recovery = "default" -> null
+        }
+
+      - metadata_options {
+          - http_endpoint               = "enabled" -> null
+          - http_protocol_ipv6          = "disabled" -> null
+          - http_put_response_hop_limit = 2 -> null
+          - http_tokens                 = "required" -> null
+          - instance_metadata_tags      = "disabled" -> null
+        }
+
+      - private_dns_name_options {
+          - enable_resource_name_dns_a_record    = false -> null
+          - enable_resource_name_dns_aaaa_record = false -> null
+          - hostname_type                        = "ip-name" -> null
+        }
+
+      - root_block_device {
+          - delete_on_termination = true -> null
+          - device_name           = "/dev/xvda" -> null
+          - encrypted             = true -> null
+          - iops                  = 3000 -> null
+          - kms_key_id            = "arn:aws:kms:us-east-1:195356629135:key/da36f110-3648-4ba5-a8ad-b9facf5e4ccc" -> null
+          - tags                  = {} -> null
+          - tags_all              = {} -> null
+          - throughput            = 125 -> null
+          - volume_id             = "vol-021ad74161f2d38fc" -> null
+          - volume_size           = 8 -> null
+          - volume_type           = "gp3" -> null
+        }
+    }
+
+  # module.web.aws_internet_gateway.main will be destroyed
+  - resource "aws_internet_gateway" "main" {
+      - arn      = "arn:aws:ec2:us-east-1:195356629135:internet-gateway/igw-02826fb8fc203397b" -> null
+      - id       = "igw-02826fb8fc203397b" -> null
+      - owner_id = "195356629135" -> null
+      - tags     = {
+          - "Assignment"  = "assignment1"
+          - "Course"      = "ACS730"
+          - "Environment" = "dev"
+          - "Managed"     = "terraform"
+          - "Name"        = "acs730-final-chengzeli-dev-igw"
+          - "Owner"       = "chengzeli"
+        } -> null
+      - tags_all = {
+          - "Assignment"  = "assignment1"
+          - "Course"      = "ACS730"
+          - "Environment" = "dev"
+          - "Managed"     = "terraform"
+          - "Name"        = "acs730-final-chengzeli-dev-igw"
+          - "Owner"       = "chengzeli"
+        } -> null
+      - vpc_id   = "vpc-0025aa490293cc35c" -> null
+    }
+
+  # module.web.aws_route_table.public will be destroyed
+  - resource "aws_route_table" "public" {
+      - arn              = "arn:aws:ec2:us-east-1:195356629135:route-table/rtb-0f60e3e23a6ae1082" -> null
+      - id               = "rtb-0f60e3e23a6ae1082" -> null
+      - owner_id         = "195356629135" -> null
+      - propagating_vgws = [] -> null
+      - route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - gateway_id                 = "igw-02826fb8fc203397b"
+                # (11 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags             = {
+          - "Assignment"  = "assignment1"
+          - "Course"      = "ACS730"
+          - "Environment" = "dev"
+          - "Managed"     = "terraform"
+          - "Name"        = "acs730-final-chengzeli-dev-public-rt"
+          - "Owner"       = "chengzeli"
+        } -> null
+      - tags_all         = {
+          - "Assignment"  = "assignment1"
+          - "Course"      = "ACS730"
+          - "Environment" = "dev"
+          - "Managed"     = "terraform"
+          - "Name"        = "acs730-final-chengzeli-dev-public-rt"
+          - "Owner"       = "chengzeli"
+        } -> null
+      - vpc_id           = "vpc-0025aa490293cc35c" -> null
+    }
+
+  # module.web.aws_route_table_association.public["a"] will be destroyed
+  - resource "aws_route_table_association" "public" {
+      - id             = "rtbassoc-0bb0aabbb11102c8e" -> null
+      - route_table_id = "rtb-0f60e3e23a6ae1082" -> null
+      - subnet_id      = "subnet-029d57c4ab1ac89cf" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.web.aws_route_table_association.public["b"] will be destroyed
+  - resource "aws_route_table_association" "public" {
+      - id             = "rtbassoc-09fb79d80aacdb8d6" -> null
+      - route_table_id = "rtb-0f60e3e23a6ae1082" -> null
+      - subnet_id      = "subnet-05c29bd790ca015ed" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.web.aws_security_group.web will be destroyed
+  - resource "aws_security_group" "web" {
+      - arn                    = "arn:aws:ec2:us-east-1:195356629135:security-group/sg-00e75c2d59005e5e0" -> null
+      - description            = "Web ingress for ACS730 dev" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "Outbound HTTP or HTTPS for package repositories and AWS services"
+              - from_port        = 443
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 443
+            },
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "Outbound HTTP or HTTPS for package repositories and AWS services"
+              - from_port        = 80
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 80
+            },
+        ] -> null
+      - id                     = "sg-00e75c2d59005e5e0" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = [
+                  - "3.236.156.79/32",
+                ]
+              - description      = "HTTP from workstation only"
+              - from_port        = 80
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 80
+            },
+        ] -> null
+      - name                   = "acs730-final-chengzeli-dev-web" -> null
+      - owner_id               = "195356629135" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Assignment"  = "assignment1"
+          - "Course"      = "ACS730"
+          - "Environment" = "dev"
+          - "Managed"     = "terraform"
+          - "Name"        = "acs730-final-chengzeli-dev-web-sg"
+          - "Owner"       = "chengzeli"
+        } -> null
+      - tags_all               = {
+          - "Assignment"  = "assignment1"
+          - "Course"      = "ACS730"
+          - "Environment" = "dev"
+          - "Managed"     = "terraform"
+          - "Name"        = "acs730-final-chengzeli-dev-web-sg"
+          - "Owner"       = "chengzeli"
+        } -> null
+      - vpc_id                 = "vpc-0025aa490293cc35c" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.web.aws_subnet.public["a"] will be destroyed
+  - resource "aws_subnet" "public" {
+      - arn                                            = "arn:aws:ec2:us-east-1:195356629135:subnet/subnet-029d57c4ab1ac89cf" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1a" -> null
+      - availability_zone_id                           = "use1-az1" -> null
+      - cidr_block                                     = "10.50.1.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-029d57c4ab1ac89cf" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "195356629135" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - tags                                           = {
+          - "Assignment"  = "assignment1"
+          - "Course"      = "ACS730"
+          - "Environment" = "dev"
+          - "Managed"     = "terraform"
+          - "Name"        = "acs730-final-chengzeli-dev-public-a"
+          - "Owner"       = "chengzeli"
+        } -> null
+      - tags_all                                       = {
+          - "Assignment"  = "assignment1"
+          - "Course"      = "ACS730"
+          - "Environment" = "dev"
+          - "Managed"     = "terraform"
+          - "Name"        = "acs730-final-chengzeli-dev-public-a"
+          - "Owner"       = "chengzeli"
+        } -> null
+      - vpc_id                                         = "vpc-0025aa490293cc35c" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.web.aws_subnet.public["b"] will be destroyed
+  - resource "aws_subnet" "public" {
+      - arn                                            = "arn:aws:ec2:us-east-1:195356629135:subnet/subnet-05c29bd790ca015ed" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1b" -> null
+      - availability_zone_id                           = "use1-az2" -> null
+      - cidr_block                                     = "10.50.2.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-05c29bd790ca015ed" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "195356629135" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - tags                                           = {
+          - "Assignment"  = "assignment1"
+          - "Course"      = "ACS730"
+          - "Environment" = "dev"
+          - "Managed"     = "terraform"
+          - "Name"        = "acs730-final-chengzeli-dev-public-b"
+          - "Owner"       = "chengzeli"
+        } -> null
+      - tags_all                                       = {
+          - "Assignment"  = "assignment1"
+          - "Course"      = "ACS730"
+          - "Environment" = "dev"
+          - "Managed"     = "terraform"
+          - "Name"        = "acs730-final-chengzeli-dev-public-b"
+          - "Owner"       = "chengzeli"
+        } -> null
+      - vpc_id                                         = "vpc-0025aa490293cc35c" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.web.aws_vpc.main will be destroyed
+  - resource "aws_vpc" "main" {
+      - arn                                  = "arn:aws:ec2:us-east-1:195356629135:vpc/vpc-0025aa490293cc35c" -> null
+      - assign_generated_ipv6_cidr_block     = false -> null
+      - cidr_block                           = "10.50.0.0/16" -> null
+      - default_network_acl_id               = "acl-0ee1501fec4b731a6" -> null
+      - default_route_table_id               = "rtb-0d16c0afc21efad3f" -> null
+      - default_security_group_id            = "sg-060ea5ee6405c31d6" -> null
+      - dhcp_options_id                      = "dopt-08a5b9ea5e232dc1b" -> null
+      - enable_dns_hostnames                 = true -> null
+      - enable_dns_support                   = true -> null
+      - enable_network_address_usage_metrics = false -> null
+      - id                                   = "vpc-0025aa490293cc35c" -> null
+      - instance_tenancy                     = "default" -> null
+      - ipv6_netmask_length                  = 0 -> null
+      - main_route_table_id                  = "rtb-0d16c0afc21efad3f" -> null
+      - owner_id                             = "195356629135" -> null
+      - tags                                 = {
+          - "Assignment"  = "assignment1"
+          - "Course"      = "ACS730"
+          - "Environment" = "dev"
+          - "Managed"     = "terraform"
+          - "Name"        = "acs730-final-chengzeli-dev-vpc"
+          - "Owner"       = "chengzeli"
+        } -> null
+      - tags_all                             = {
+          - "Assignment"  = "assignment1"
+          - "Course"      = "ACS730"
+          - "Environment" = "dev"
+          - "Managed"     = "terraform"
+          - "Name"        = "acs730-final-chengzeli-dev-vpc"
+          - "Owner"       = "chengzeli"
+        } -> null
+        # (4 unchanged attributes hidden)
+    }
+
+Plan: 0 to add, 0 to change, 10 to destroy.
+
+Changes to Outputs:
+  - backend_public_ips    = [
+      - "32.195.69.2",
+    ] -> null
+  - backend_urls          = [
+      - "http://32.195.69.2",
+    ] -> null
+  - cloudwatch_alarm_name = "acs730-final-chengzeli-dev-cpu-high" -> null
+  - environment           = "dev" -> null
+  - instance_ids          = [
+      - "i-09f879c35291073f5",
+    ] -> null
+  - security_group_id     = "sg-00e75c2d59005e5e0" -> null
+  - vpc_id                = "vpc-0025aa490293cc35c" -> null

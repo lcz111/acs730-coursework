@@ -1,0 +1,461 @@
+deploy	Set up job	﻿2026-12-16T03:00:42.5236161Z Current runner version: '2.338.2'
+deploy	Set up job	2026-12-16T03:00:42.5250689Z Runner name: 'acs730-final-runner'
+deploy	Set up job	2026-12-16T03:00:42.5252523Z Runner group name: 'Default'
+deploy	Set up job	2026-12-16T03:00:42.5254427Z Machine name: 'ip-172-31-3-18'
+deploy	Set up job	2026-12-16T03:00:42.5260605Z ##[group]GITHUB_TOKEN Permissions
+deploy	Set up job	2026-12-16T03:00:42.5266279Z Contents: read
+deploy	Set up job	2026-12-16T03:00:42.5267539Z Metadata: read
+deploy	Set up job	2026-12-16T03:00:42.5268663Z ##[endgroup]
+deploy	Set up job	2026-12-16T03:00:42.5273764Z Secret source: Actions
+deploy	Set up job	2026-12-16T03:00:42.5276712Z Cache mode: write
+deploy	Set up job	2026-12-16T03:00:42.5278570Z Prepare workflow directory
+deploy	Set up job	2026-12-16T03:00:42.6171590Z Prepare all required actions
+deploy	Set up job	2026-12-16T03:00:42.6270258Z Getting action download info
+deploy	Set up job	2026-12-16T03:00:42.7933812Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+deploy	Set up job	2026-12-16T03:00:43.2450743Z Complete job name: deploy
+deploy	Checkout repository	﻿2026-12-16T03:00:43.4324342Z ##[group]Run actions/checkout@v4
+deploy	Checkout repository	2026-12-16T03:00:43.4325884Z with:
+deploy	Checkout repository	2026-12-16T03:00:43.4326481Z   persist-credentials: false
+deploy	Checkout repository	2026-12-16T03:00:43.4327355Z   repository: lcz111/acs730-coursework
+deploy	Checkout repository	2026-12-16T03:00:43.4333575Z   token: ***
+deploy	Checkout repository	2026-12-16T03:00:43.4334137Z   ssh-strict: true
+deploy	Checkout repository	2026-12-16T03:00:43.4334690Z   ssh-user: git
+deploy	Checkout repository	2026-12-16T03:00:43.4335388Z   clean: true
+deploy	Checkout repository	2026-12-16T03:00:43.4335971Z   sparse-checkout-cone-mode: true
+deploy	Checkout repository	2026-12-16T03:00:43.4336625Z   fetch-depth: 1
+deploy	Checkout repository	2026-12-16T03:00:43.4337182Z   fetch-tags: false
+deploy	Checkout repository	2026-12-16T03:00:43.4337738Z   show-progress: true
+deploy	Checkout repository	2026-12-16T03:00:43.4338295Z   lfs: false
+deploy	Checkout repository	2026-12-16T03:00:43.4338812Z   submodules: false
+deploy	Checkout repository	2026-12-16T03:00:43.4339562Z   set-safe-directory: true
+deploy	Checkout repository	2026-12-16T03:00:43.4341418Z   allow-unsafe-pr-checkout: false
+deploy	Checkout repository	2026-12-16T03:00:43.4343010Z ##[endgroup]
+deploy	Checkout repository	2026-12-16T03:00:43.7477960Z Syncing repository: lcz111/acs730-coursework
+deploy	Checkout repository	2026-12-16T03:00:43.7482147Z ##[group]Getting Git version info
+deploy	Checkout repository	2026-12-16T03:00:43.7484191Z Working directory is '/home/ec2-user/actions-runner/_work/acs730-coursework/acs730-coursework'
+deploy	Checkout repository	2026-12-16T03:00:43.7488449Z [command]/usr/bin/git version
+deploy	Checkout repository	2026-12-16T03:00:43.7489516Z git version 2.50.1
+deploy	Checkout repository	2026-12-16T03:00:43.7496937Z ##[endgroup]
+deploy	Checkout repository	2026-12-16T03:00:43.7508924Z Copying '/home/ec2-user/.gitconfig' to '/home/ec2-user/actions-runner/_work/_temp/afcfd18c-4248-4546-8e15-a6910e96e1ef/.gitconfig'
+deploy	Checkout repository	2026-12-16T03:00:43.7511087Z Temporarily overriding HOME='/home/ec2-user/actions-runner/_work/_temp/afcfd18c-4248-4546-8e15-a6910e96e1ef' before making global git config changes
+deploy	Checkout repository	2026-12-16T03:00:43.7513568Z Adding repository directory to the temporary git global config as a safe directory
+deploy	Checkout repository	2026-12-16T03:00:43.7515261Z [command]/usr/bin/git config --global --add safe.directory /home/ec2-user/actions-runner/_work/acs730-coursework/acs730-coursework
+deploy	Checkout repository	2026-12-16T03:00:43.7634215Z [command]/usr/bin/git config --local --get remote.origin.url
+deploy	Checkout repository	2026-12-16T03:00:43.7683166Z https://github.com/lcz111/acs730-coursework
+deploy	Checkout repository	2026-12-16T03:00:43.7745120Z ##[group]Removing previously created refs, to avoid conflicts
+deploy	Checkout repository	2026-12-16T03:00:43.7748073Z [command]/usr/bin/git rev-parse --symbolic-full-name --verify --quiet HEAD
+deploy	Checkout repository	2026-12-16T03:00:43.7795034Z refs/heads/main
+deploy	Checkout repository	2026-12-16T03:00:43.7828105Z [command]/usr/bin/git checkout --detach
+deploy	Checkout repository	2026-12-16T03:00:43.8206171Z HEAD is now at 15ba2a3 Merge pull request #21 from lcz111/lab7-final
+deploy	Checkout repository	2026-12-16T03:00:43.8287543Z [command]/usr/bin/git branch --delete --force main
+deploy	Checkout repository	2026-12-16T03:00:43.8383940Z Deleted branch main (was 15ba2a3).
+deploy	Checkout repository	2026-12-16T03:00:43.8475851Z ##[endgroup]
+deploy	Checkout repository	2026-12-16T03:00:43.8483195Z [command]/usr/bin/git submodule status
+deploy	Checkout repository	2026-12-16T03:00:43.9060550Z ##[group]Cleaning the repository
+deploy	Checkout repository	2026-12-16T03:00:43.9066809Z [command]/usr/bin/git clean -ffdx
+deploy	Checkout repository	2026-12-16T03:00:43.9125630Z [command]/usr/bin/git reset --hard HEAD
+deploy	Checkout repository	2026-12-16T03:00:43.9365937Z HEAD is now at 15ba2a3 Merge pull request #21 from lcz111/lab7-final
+deploy	Checkout repository	2026-12-16T03:00:43.9373248Z ##[endgroup]
+deploy	Checkout repository	2026-12-16T03:00:43.9381239Z ##[group]Disabling automatic garbage collection
+deploy	Checkout repository	2026-12-16T03:00:43.9383483Z [command]/usr/bin/git config --local gc.auto 0
+deploy	Checkout repository	2026-12-16T03:00:43.9440207Z ##[endgroup]
+deploy	Checkout repository	2026-12-16T03:00:43.9442914Z ##[group]Setting up auth
+deploy	Checkout repository	2026-12-16T03:00:43.9455854Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+deploy	Checkout repository	2026-12-16T03:00:43.9500453Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+deploy	Checkout repository	2026-12-16T03:00:44.0249302Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+deploy	Checkout repository	2026-12-16T03:00:44.0307946Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+deploy	Checkout repository	2026-12-16T03:00:44.0805782Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+deploy	Checkout repository	2026-12-16T03:00:44.0864583Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+deploy	Checkout repository	2026-12-16T03:00:44.1677952Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+deploy	Checkout repository	2026-12-16T03:00:44.1737590Z ##[endgroup]
+deploy	Checkout repository	2026-12-16T03:00:44.1740649Z ##[group]Fetching the repository
+deploy	Checkout repository	2026-12-16T03:00:44.1802076Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +3ef61dd96db98795c31015fabc7d3ac3c01cf1e4:refs/remotes/origin/main
+deploy	Checkout repository	2026-12-16T03:00:44.4121500Z From https://github.com/lcz111/acs730-coursework
+deploy	Checkout repository	2026-12-16T03:00:44.4125929Z  + 15ba2a3...3ef61dd 3ef61dd96db98795c31015fabc7d3ac3c01cf1e4 -> origin/main  (forced update)
+deploy	Checkout repository	2026-12-16T03:00:44.4288131Z ##[endgroup]
+deploy	Checkout repository	2026-12-16T03:00:44.4292000Z ##[group]Determining the checkout info
+deploy	Checkout repository	2026-12-16T03:00:44.4296368Z ##[endgroup]
+deploy	Checkout repository	2026-12-16T03:00:44.4299116Z [command]/usr/bin/git sparse-checkout disable
+deploy	Checkout repository	2026-12-16T03:00:44.4479055Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+deploy	Checkout repository	2026-12-16T03:00:44.4763885Z ##[group]Checking out the ref
+deploy	Checkout repository	2026-12-16T03:00:44.4768551Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+deploy	Checkout repository	2026-12-16T03:00:44.5131264Z Warning: you are leaving 1 commit behind, not connected to
+deploy	Checkout repository	2026-12-16T03:00:44.5154848Z any of your branches:
+deploy	Checkout repository	2026-12-16T03:00:44.5185735Z
+deploy	Checkout repository	2026-12-16T03:00:44.5211692Z   15ba2a3 Merge pull request #21 from lcz111/lab7-final
+deploy	Checkout repository	2026-12-16T03:00:44.5237314Z
+deploy	Checkout repository	2026-12-16T03:00:44.5261166Z If you want to keep it by creating a new branch, this may be a good time
+deploy	Checkout repository	2026-12-16T03:00:44.5287018Z to do so with:
+deploy	Checkout repository	2026-12-16T03:00:44.5314567Z
+deploy	Checkout repository	2026-12-16T03:00:44.5363388Z  git branch <new-branch-name> 15ba2a3
+deploy	Checkout repository	2026-12-16T03:00:44.5404700Z
+deploy	Checkout repository	2026-12-16T03:00:44.5410743Z Switched to a new branch 'main'
+deploy	Checkout repository	2026-12-16T03:00:44.5425287Z branch 'main' set up to track 'origin/main'.
+deploy	Checkout repository	2026-12-16T03:00:44.5429748Z ##[endgroup]
+deploy	Checkout repository	2026-12-16T03:00:44.5438479Z [command]/usr/bin/git log -1 --format=%H
+deploy	Checkout repository	2026-12-16T03:00:44.5440152Z 3ef61dd96db98795c31015fabc7d3ac3c01cf1e4
+deploy	Checkout repository	2026-12-16T03:00:44.5444494Z ##[group]Removing auth
+deploy	Checkout repository	2026-12-16T03:00:44.5446182Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+deploy	Checkout repository	2026-12-16T03:00:44.5452603Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+deploy	Checkout repository	2026-12-16T03:00:44.5912682Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+deploy	Checkout repository	2026-12-16T03:00:44.5959768Z http.https://github.com/.extraheader
+deploy	Checkout repository	2026-12-16T03:00:44.6005066Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+deploy	Checkout repository	2026-12-16T03:00:44.6060130Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+deploy	Checkout repository	2026-12-16T03:00:44.6506871Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+deploy	Checkout repository	2026-12-16T03:00:44.6563723Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+deploy	Checkout repository	2026-12-16T03:00:44.6940133Z ##[endgroup]
+deploy	Verify runner tools	﻿2026-12-16T03:00:44.7350307Z ##[group]Run terraform version
+deploy	Verify runner tools	2026-12-16T03:00:44.7351271Z ^[[36;1mterraform version^[[0m
+deploy	Verify runner tools	2026-12-16T03:00:44.7351852Z ^[[36;1mansible --version^[[0m
+deploy	Verify runner tools	2026-12-16T03:00:44.7352403Z ^[[36;1mdocker version^[[0m
+deploy	Verify runner tools	2026-12-16T03:00:44.7352932Z ^[[36;1mkubectl version --client^[[0m
+deploy	Verify runner tools	2026-12-16T03:00:44.7353502Z ^[[36;1mkind version^[[0m
+deploy	Verify runner tools	2026-12-16T03:00:44.7353998Z ^[[36;1mtfsec --version^[[0m
+deploy	Verify runner tools	2026-12-16T03:00:44.7363023Z shell: /usr/bin/bash -e {0}
+deploy	Verify runner tools	2026-12-16T03:00:44.7363792Z ##[endgroup]
+deploy	Verify runner tools	2026-12-16T03:00:44.7874182Z Terraform v1.10.3
+deploy	Verify runner tools	2026-12-16T03:00:44.7876170Z on linux_amd64
+deploy	Verify runner tools	2026-12-16T03:00:44.7877455Z
+deploy	Verify runner tools	2026-12-16T03:00:44.7878501Z Your version of Terraform is out of date! The latest version
+deploy	Verify runner tools	2026-12-16T03:00:44.7881466Z is 1.17.3. You can update by downloading from https://www.terraform.io/downloads.html
+deploy	Verify runner tools	2026-12-16T03:00:45.5583098Z ansible [core 2.15.3]
+deploy	Verify runner tools	2026-12-16T03:00:45.5584294Z   config file = None
+deploy	Verify runner tools	2026-12-16T03:00:45.5586307Z   configured module search path = ['/home/ec2-user/.ansible/plugins/modules', '/usr/share/ansible/plugins/modules']
+deploy	Verify runner tools	2026-12-16T03:00:45.5589067Z   ansible python module location = /usr/lib/python3.9/site-packages/ansible
+deploy	Verify runner tools	2026-12-16T03:00:45.5591157Z   ansible collection location = /home/ec2-user/.ansible/collections:/usr/share/ansible/collections
+deploy	Verify runner tools	2026-12-16T03:00:45.5592852Z   executable location = /usr/bin/ansible
+deploy	Verify runner tools	2026-12-16T03:00:45.5594446Z   python version = 3.9.25 (main, Jul 15 2026, 00:00:00) [GCC 11.5.0 20240719 (Red Hat 11.5.0-5)] (/usr/bin/python3.9)
+deploy	Verify runner tools	2026-12-16T03:00:45.5596110Z   jinja version = 3.1.4
+deploy	Verify runner tools	2026-12-16T03:00:45.5596946Z   libyaml = True
+deploy	Verify runner tools	2026-12-16T03:00:45.6940553Z Client:
+deploy	Verify runner tools	2026-12-16T03:00:45.6941928Z  Version:           25.0.14
+deploy	Verify runner tools	2026-12-16T03:00:45.6957312Z  API version:       1.44
+deploy	Verify runner tools	2026-12-16T03:00:45.6986556Z  Go version:        go1.25.12 X:nodwarf5
+deploy	Verify runner tools	2026-12-16T03:00:45.7029140Z  Git commit:        0bab007
+deploy	Verify runner tools	2026-12-16T03:00:45.7030406Z  Built:             Tue Jul 28 00:00:00 2026
+deploy	Verify runner tools	2026-12-16T03:00:45.7031341Z  OS/Arch:           linux/amd64
+deploy	Verify runner tools	2026-12-16T03:00:45.7058945Z  Context:           default
+deploy	Verify runner tools	2026-12-16T03:00:45.7059985Z
+deploy	Verify runner tools	2026-12-16T03:00:45.7084699Z Server:
+deploy	Verify runner tools	2026-12-16T03:00:45.7106907Z  Engine:
+deploy	Verify runner tools	2026-12-16T03:00:45.7107847Z   Version:          25.0.16
+deploy	Verify runner tools	2026-12-16T03:00:45.7116680Z   API version:      1.44 (minimum version 1.24)
+deploy	Verify runner tools	2026-12-16T03:00:45.7139928Z   Go version:       go1.25.12 X:nodwarf5
+deploy	Verify runner tools	2026-12-16T03:00:45.7170735Z   Git commit:       6fdf0a6
+deploy	Verify runner tools	2026-12-16T03:00:45.7171966Z   Built:            Tue Jul 28 00:00:00 2026
+deploy	Verify runner tools	2026-12-16T03:00:45.7199964Z   OS/Arch:          linux/amd64
+deploy	Verify runner tools	2026-12-16T03:00:45.7318834Z   Experimental:     false
+deploy	Verify runner tools	2026-12-16T03:00:45.7322461Z  containerd:
+deploy	Verify runner tools	2026-12-16T03:00:45.7323314Z   Version:          2.2.7+unknown
+deploy	Verify runner tools	2026-12-16T03:00:45.7324595Z   GitCommit:
+deploy	Verify runner tools	2026-12-16T03:00:45.7352659Z  runc:
+deploy	Verify runner tools	2026-12-16T03:00:45.7353916Z   Version:          1.3.6
+deploy	Verify runner tools	2026-12-16T03:00:45.7376166Z   GitCommit:        491b69bab9fa206b984fb26ba07d3110d62e671f
+deploy	Verify runner tools	2026-12-16T03:00:45.7406581Z  docker-init:
+deploy	Verify runner tools	2026-12-16T03:00:45.7407795Z   Version:          0.19.0
+deploy	Verify runner tools	2026-12-16T03:00:45.7418317Z   GitCommit:        de40ad0
+deploy	Verify runner tools	2026-12-16T03:00:45.7986720Z Client Version: v1.31.1
+deploy	Verify runner tools	2026-12-16T03:00:45.7990569Z Kustomize Version: v5.4.2
+deploy	Verify runner tools	2026-12-16T03:00:45.8116947Z kind v0.24.0 go1.22.6 linux/amd64
+deploy	Verify runner tools	2026-12-16T03:00:46.8819795Z
+deploy	Verify runner tools	2026-12-16T03:00:46.8820499Z ======================================================
+deploy	Verify runner tools	2026-12-16T03:00:46.8821305Z tfsec is joining the Trivy family
+deploy	Verify runner tools	2026-12-16T03:00:46.8821747Z
+deploy	Verify runner tools	2026-12-16T03:00:46.8822008Z tfsec will continue to remain available
+deploy	Verify runner tools	2026-12-16T03:00:46.8822677Z for the time being, although our engineering
+deploy	Verify runner tools	2026-12-16T03:00:46.8823415Z attention will be directed at Trivy going forward.
+deploy	Verify runner tools	2026-12-16T03:00:46.8823887Z
+deploy	Verify runner tools	2026-12-16T03:00:46.8824070Z You can read more here:
+deploy	Verify runner tools	2026-12-16T03:00:46.8824794Z https://github.com/aquasecurity/tfsec/discussions/1994
+deploy	Verify runner tools	2026-12-16T03:00:46.8826227Z ======================================================
+deploy	Verify runner tools	2026-12-16T03:00:46.8826889Z v1.28.14
+deploy	Deploy Final Project	﻿2026-12-16T03:00:46.8943211Z ##[group]Run bash final-project/scripts/deploy.sh
+deploy	Deploy Final Project	2026-12-16T03:00:46.8943829Z ^[[36;1mbash final-project/scripts/deploy.sh^[[0m
+deploy	Deploy Final Project	2026-12-16T03:00:46.8951582Z shell: /usr/bin/bash -e {0}
+deploy	Deploy Final Project	2026-12-16T03:00:46.8951966Z ##[endgroup]
+deploy	Deploy Final Project	2026-12-16T03:00:46.9065832Z ===== AWS Credential Identity =====
+deploy	Deploy Final Project	2026-12-16T03:00:47.7894472Z {
+deploy	Deploy Final Project	2026-12-16T03:00:47.7951301Z     "UserId": "AROAS27BJTCHQUHUQAWRA:i-019f9a4f522b7d27c",
+deploy	Deploy Final Project	2026-12-16T03:00:47.7952221Z     "Account": "195356629135",
+deploy	Deploy Final Project	2026-12-16T03:00:47.7994886Z     "Arn": "arn:aws:sts::195356629135:assumed-role/LabRole/i-019f9a4f522b7d27c"
+deploy	Deploy Final Project	2026-12-16T03:00:47.7996287Z }
+deploy	Deploy Final Project	2026-12-16T03:00:48.7594684Z NAME       : VALUE                    : TYPE             : LOCATION
+deploy	Deploy Final Project	2026-12-16T03:00:48.7596615Z profile    : <not set>                : None             : None
+deploy	Deploy Final Project	2026-12-16T03:00:48.7598134Z access_key : ****************KTLF     : iam-role         :
+deploy	Deploy Final Project	2026-12-16T03:00:48.7599695Z secret_key : ****************UjCK     : iam-role         :
+deploy	Deploy Final Project	2026-12-16T03:00:48.7601207Z region     : us-east-1                : env              : ['AWS_REGION', 'AWS_DEFAULT_REGION']
+deploy	Deploy Final Project	2026-12-16T03:00:48.9641925Z ===== Terraform Security Gate =====
+deploy	Deploy Final Project	2026-12-16T03:00:49.7651849Z
+deploy	Deploy Final Project	2026-12-16T03:00:49.7652935Z ======================================================
+deploy	Deploy Final Project	2026-12-16T03:00:49.7654239Z tfsec is joining the Trivy family
+deploy	Deploy Final Project	2026-12-16T03:00:49.7654877Z
+deploy	Deploy Final Project	2026-12-16T03:00:49.7655294Z tfsec will continue to remain available
+deploy	Deploy Final Project	2026-12-16T03:00:49.7656279Z for the time being, although our engineering
+deploy	Deploy Final Project	2026-12-16T03:00:49.7657292Z attention will be directed at Trivy going forward.
+deploy	Deploy Final Project	2026-12-16T03:00:49.7658032Z
+deploy	Deploy Final Project	2026-12-16T03:00:49.7658392Z You can read more here:
+deploy	Deploy Final Project	2026-12-16T03:00:49.7659280Z https://github.com/aquasecurity/tfsec/discussions/1994
+deploy	Deploy Final Project	2026-12-16T03:00:49.7660288Z ======================================================
+deploy	Deploy Final Project	2026-12-16T03:00:50.4561071Z   timings
+deploy	Deploy Final Project	2026-12-16T03:00:50.4562851Z   ──────────────────────────────────────────
+deploy	Deploy Final Project	2026-12-16T03:00:50.4587086Z   disk i/o             4.846435ms
+deploy	Deploy Final Project	2026-12-16T03:00:50.4588614Z   parsing              54.517242ms
+deploy	Deploy Final Project	2026-12-16T03:00:50.4602371Z   adaptation           327.555µs
+deploy	Deploy Final Project	2026-12-16T03:00:50.4603355Z   checks               9.378501ms
+deploy	Deploy Final Project	2026-12-16T03:00:50.4604173Z   total                69.069733ms
+deploy	Deploy Final Project	2026-12-16T03:00:50.4604730Z
+deploy	Deploy Final Project	2026-12-16T03:00:50.4605096Z   counts
+deploy	Deploy Final Project	2026-12-16T03:00:50.4605868Z   ──────────────────────────────────────────
+deploy	Deploy Final Project	2026-12-16T03:00:50.4606665Z   modules downloaded   0
+deploy	Deploy Final Project	2026-12-16T03:00:50.4608009Z   modules processed    2
+deploy	Deploy Final Project	2026-12-16T03:00:50.4608717Z   blocks processed     50
+deploy	Deploy Final Project	2026-12-16T03:00:50.4609475Z   files read           12
+deploy	Deploy Final Project	2026-12-16T03:00:50.4609993Z
+deploy	Deploy Final Project	2026-12-16T03:00:50.4610338Z   results
+deploy	Deploy Final Project	2026-12-16T03:00:50.4611155Z   ──────────────────────────────────────────
+deploy	Deploy Final Project	2026-12-16T03:00:50.4614003Z   passed               7
+deploy	Deploy Final Project	2026-12-16T03:00:50.4614833Z   ignored              12
+deploy	Deploy Final Project	2026-12-16T03:00:50.4616607Z   critical             0
+deploy	Deploy Final Project	2026-12-16T03:00:50.4617387Z   high                 0
+deploy	Deploy Final Project	2026-12-16T03:00:50.4619537Z   medium               0
+deploy	Deploy Final Project	2026-12-16T03:00:50.4620035Z   low                  0
+deploy	Deploy Final Project	2026-12-16T03:00:50.4620313Z
+deploy	Deploy Final Project	2026-12-16T03:00:50.4620323Z
+deploy	Deploy Final Project	2026-12-16T03:00:50.4620504Z No problems detected!
+deploy	Deploy Final Project	2026-12-16T03:00:50.4620774Z
+deploy	Deploy Final Project	2026-12-16T03:00:50.4640221Z ===== Terraform Infrastructure =====
+deploy	Deploy Final Project	2026-12-16T03:00:50.5111901Z ^[[0m^[[1mInitializing the backend...^[[0m
+deploy	Deploy Final Project	2026-12-16T03:00:50.6254123Z ^[[0m^[[32m
+deploy	Deploy Final Project	2026-12-16T03:00:50.6257592Z Successfully configured the backend "s3"! Terraform will automatically
+deploy	Deploy Final Project	2026-12-16T03:00:50.6258859Z use this backend unless the backend configuration changes.^[[0m
+deploy	Deploy Final Project	2026-12-16T03:00:50.7369094Z ^[[0m^[[1mInitializing modules...^[[0m
+deploy	Deploy Final Project	2026-12-16T03:00:50.7409513Z - web in ../../../assignment1/terraform/modules/web-infrastructure
+deploy	Deploy Final Project	2026-12-16T03:00:50.7428106Z ^[[0m^[[1mInitializing provider plugins...^[[0m
+deploy	Deploy Final Project	2026-12-16T03:00:50.7433775Z - Reusing previous version of hashicorp/aws from the dependency lock file
+deploy	Deploy Final Project	2026-12-16T03:00:50.8493333Z - Installing hashicorp/aws v5.100.0...
+deploy	Deploy Final Project	2026-12-16T03:01:06.1839697Z - Installed hashicorp/aws v5.100.0 (signed by HashiCorp)
+deploy	Deploy Final Project	2026-12-16T03:01:06.1841422Z
+deploy	Deploy Final Project	2026-12-16T03:01:06.1873783Z ^[[0m^[[1m^[[32mTerraform has been successfully initialized!^[[0m^[[32m^[[0m
+deploy	Deploy Final Project	2026-12-16T03:01:06.1875216Z ^[[0m^[[32m
+deploy	Deploy Final Project	2026-12-16T03:01:06.1876110Z You may now begin working with Terraform. Try running "terraform plan" to see
+deploy	Deploy Final Project	2026-12-16T03:01:06.1877503Z any changes that are required for your infrastructure. All Terraform commands
+deploy	Deploy Final Project	2026-12-16T03:01:06.1878636Z should now work.
+deploy	Deploy Final Project	2026-12-16T03:01:06.1879103Z
+deploy	Deploy Final Project	2026-12-16T03:01:06.1879734Z If you ever set or change modules or backend configuration for Terraform,
+deploy	Deploy Final Project	2026-12-16T03:01:06.1881359Z rerun this command to reinitialize your working directory. If you forget, other
+deploy	Deploy Final Project	2026-12-16T03:01:06.1883055Z commands will detect it and remind you to do so if necessary.^[[0m
+deploy	Deploy Final Project	2026-12-16T03:01:12.1970389Z ^[[32m^[[1mSuccess!^[[0m The configuration is valid.
+deploy	Deploy Final Project	2026-12-16T03:01:12.1971494Z ^[[0m
+deploy	Deploy Final Project	2026-12-16T03:01:19.2772791Z module.web.data.aws_availability_zones.available: Reading...
+deploy	Deploy Final Project	2026-12-16T03:01:19.2774385Z module.web.aws_vpc.main: Refreshing state... [id=vpc-0025aa490293cc35c]
+deploy	Deploy Final Project	2026-12-16T03:01:19.2787570Z module.web.data.aws_ami.al2023: Reading...
+deploy	Deploy Final Project	2026-12-16T03:01:19.2788564Z module.web.data.aws_ssm_parameter.app_config: Reading...
+deploy	Deploy Final Project	2026-12-16T03:01:19.3383762Z module.web.data.aws_ssm_parameter.app_config: Read complete after 0s [id=/acs730/final-project/app-config]
+deploy	Deploy Final Project	2026-12-16T03:01:19.3440364Z module.web.data.aws_availability_zones.available: Read complete after 0s [id=us-east-1]
+deploy	Deploy Final Project	2026-12-16T03:01:19.8707056Z module.web.aws_internet_gateway.main: Refreshing state... [id=igw-02826fb8fc203397b]
+deploy	Deploy Final Project	2026-12-16T03:01:19.8709662Z module.web.aws_subnet.public["a"]: Refreshing state... [id=subnet-029d57c4ab1ac89cf]
+deploy	Deploy Final Project	2026-12-16T03:01:19.8711276Z module.web.aws_subnet.public["b"]: Refreshing state... [id=subnet-05c29bd790ca015ed]
+deploy	Deploy Final Project	2026-12-16T03:01:19.8712930Z module.web.aws_security_group.web: Refreshing state... [id=sg-00e75c2d59005e5e0]
+deploy	Deploy Final Project	2026-12-16T03:01:19.9368943Z module.web.aws_route_table.public: Refreshing state... [id=rtb-0f60e3e23a6ae1082]
+deploy	Deploy Final Project	2026-12-16T03:01:19.9370243Z module.web.data.aws_ami.al2023: Read complete after 1s [id=ami-0590dd8431f7aba1d]
+deploy	Deploy Final Project	2026-12-16T03:01:20.0569642Z module.web.aws_route_table_association.public["a"]: Refreshing state... [id=rtbassoc-0bb0aabbb11102c8e]
+deploy	Deploy Final Project	2026-12-16T03:01:20.0571952Z module.web.aws_route_table_association.public["b"]: Refreshing state... [id=rtbassoc-09fb79d80aacdb8d6]
+deploy	Deploy Final Project	2026-12-16T03:01:20.2383818Z module.web.aws_instance.web[0]: Refreshing state... [id=i-09f879c35291073f5]
+deploy	Deploy Final Project	2026-12-16T03:01:21.9551745Z module.web.aws_cloudwatch_metric_alarm.cpu_high[0]: Refreshing state... [id=acs730-final-chengzeli-dev-cpu-high]
+deploy	Deploy Final Project	2026-12-16T03:01:22.3599983Z
+deploy	Deploy Final Project	2026-12-16T03:01:22.3601539Z No changes. Your infrastructure matches the configuration.
+deploy	Deploy Final Project	2026-12-16T03:01:22.3602596Z
+deploy	Deploy Final Project	2026-12-16T03:01:22.3603316Z Terraform has compared your real infrastructure against your configuration
+deploy	Deploy Final Project	2026-12-16T03:01:22.3604664Z and found no differences, so no changes are needed.
+deploy	Deploy Final Project	2026-12-16T03:01:28.9687801Z
+deploy	Deploy Final Project	2026-12-16T03:01:28.9693619Z Apply complete! Resources: 0 added, 0 changed, 0 destroyed.
+deploy	Deploy Final Project	2026-12-16T03:01:28.9712363Z
+deploy	Deploy Final Project	2026-12-16T03:01:28.9714312Z Outputs:
+deploy	Deploy Final Project	2026-12-16T03:01:28.9714756Z
+deploy	Deploy Final Project	2026-12-16T03:01:28.9715214Z backend_public_ips = [
+deploy	Deploy Final Project	2026-12-16T03:01:28.9715832Z   "100.53.44.249",
+deploy	Deploy Final Project	2026-12-16T03:01:28.9716276Z ]
+deploy	Deploy Final Project	2026-12-16T03:01:28.9716688Z backend_urls = [
+deploy	Deploy Final Project	2026-12-16T03:01:28.9717240Z   "http://100.53.44.249",
+deploy	Deploy Final Project	2026-12-16T03:01:28.9717739Z ]
+deploy	Deploy Final Project	2026-12-16T03:01:28.9718333Z cloudwatch_alarm_name = "acs730-final-chengzeli-dev-cpu-high"
+deploy	Deploy Final Project	2026-12-16T03:01:28.9719286Z environment = "dev"
+deploy	Deploy Final Project	2026-12-16T03:01:28.9719865Z instance_ids = [
+deploy	Deploy Final Project	2026-12-16T03:01:28.9720458Z   "i-09f879c35291073f5",
+deploy	Deploy Final Project	2026-12-16T03:01:28.9721048Z ]
+deploy	Deploy Final Project	2026-12-16T03:01:28.9721571Z security_group_id = "sg-00e75c2d59005e5e0"
+deploy	Deploy Final Project	2026-12-16T03:01:28.9722358Z vpc_id = "vpc-0025aa490293cc35c"
+deploy	Deploy Final Project	2026-12-16T03:01:32.0145008Z Backend URL: http://100.53.44.249
+deploy	Deploy Final Project	2026-12-16T03:01:32.0146377Z ===== Ansible Configuration =====
+deploy	Deploy Final Project	2026-12-16T03:01:32.7732745Z [WARNING]: Collection amazon.aws does not support Ansible version 2.15.3
+deploy	Deploy Final Project	2026-12-16T03:01:34.9142951Z
+deploy	Deploy Final Project	2026-12-16T03:01:34.9144594Z PLAY [Configure Final Project backend servers] *********************************
+deploy	Deploy Final Project	2026-12-16T03:01:34.9145779Z
+deploy	Deploy Final Project	2026-12-16T03:01:34.9146341Z TASK [Gathering Facts] *********************************************************
+deploy	Deploy Final Project	2026-12-16T03:01:34.9392263Z [WARNING]: Collection community.aws does not support Ansible version 2.15.3
+deploy	Deploy Final Project	2026-12-16T03:01:39.5435774Z ok: [i-09f879c35291073f5]
+deploy	Deploy Final Project	2026-12-16T03:01:39.5436474Z
+deploy	Deploy Final Project	2026-12-16T03:01:39.5437316Z TASK [backend : Install Python packages] ***************************************
+deploy	Deploy Final Project	2026-12-16T03:01:39.5738003Z [WARNING]: Collection community.aws does not support Ansible version 2.15.3
+deploy	Deploy Final Project	2026-12-16T03:01:43.6937320Z ok: [i-09f879c35291073f5]
+deploy	Deploy Final Project	2026-12-16T03:01:43.6938044Z
+deploy	Deploy Final Project	2026-12-16T03:01:43.6939785Z TASK [backend : Create backend service group] **********************************
+deploy	Deploy Final Project	2026-12-16T03:01:43.7409849Z [WARNING]: Collection community.aws does not support Ansible version 2.15.3
+deploy	Deploy Final Project	2026-12-16T03:01:46.7689873Z ok: [i-09f879c35291073f5]
+deploy	Deploy Final Project	2026-12-16T03:01:46.7690485Z
+deploy	Deploy Final Project	2026-12-16T03:01:46.7691006Z TASK [backend : Create backend service user] ***********************************
+deploy	Deploy Final Project	2026-12-16T03:01:46.8016686Z [WARNING]: Collection community.aws does not support Ansible version 2.15.3
+deploy	Deploy Final Project	2026-12-16T03:01:49.9122220Z ok: [i-09f879c35291073f5]
+deploy	Deploy Final Project	2026-12-16T03:01:49.9132186Z
+deploy	Deploy Final Project	2026-12-16T03:01:49.9147954Z TASK [backend : Create application directory] **********************************
+deploy	Deploy Final Project	2026-12-16T03:01:49.9364353Z [WARNING]: Collection community.aws does not support Ansible version 2.15.3
+deploy	Deploy Final Project	2026-12-16T03:01:52.8533474Z ok: [i-09f879c35291073f5]
+deploy	Deploy Final Project	2026-12-16T03:01:52.8534016Z
+deploy	Deploy Final Project	2026-12-16T03:01:52.8535062Z TASK [backend : Install application dependencies] ******************************
+deploy	Deploy Final Project	2026-12-16T03:01:52.8892860Z [WARNING]: Collection community.aws does not support Ansible version 2.15.3
+deploy	Deploy Final Project	2026-12-16T03:01:56.4286324Z ok: [i-09f879c35291073f5]
+deploy	Deploy Final Project	2026-12-16T03:01:56.4287246Z
+deploy	Deploy Final Project	2026-12-16T03:01:56.4287874Z TASK [backend : Deploy Flask application] **************************************
+deploy	Deploy Final Project	2026-12-16T03:01:56.4614144Z [WARNING]: Collection community.aws does not support Ansible version 2.15.3
+deploy	Deploy Final Project	2026-12-16T03:01:59.8347372Z ok: [i-09f879c35291073f5]
+deploy	Deploy Final Project	2026-12-16T03:01:59.8348058Z
+deploy	Deploy Final Project	2026-12-16T03:01:59.8348912Z TASK [backend : Deploy systemd service] ****************************************
+deploy	Deploy Final Project	2026-12-16T03:01:59.8687178Z [WARNING]: Collection community.aws does not support Ansible version 2.15.3
+deploy	Deploy Final Project	2026-12-16T03:02:03.2925337Z ok: [i-09f879c35291073f5]
+deploy	Deploy Final Project	2026-12-16T03:02:03.2926018Z
+deploy	Deploy Final Project	2026-12-16T03:02:03.2927468Z TASK [backend : Gather installed service facts] ********************************
+deploy	Deploy Final Project	2026-12-16T03:02:03.3181373Z [WARNING]: Collection community.aws does not support Ansible version 2.15.3
+deploy	Deploy Final Project	2026-12-16T03:02:07.8128480Z ok: [i-09f879c35291073f5]
+deploy	Deploy Final Project	2026-12-16T03:02:07.8129190Z
+deploy	Deploy Final Project	2026-12-16T03:02:07.8130116Z TASK [backend : Stop and disable legacy nginx] *********************************
+deploy	Deploy Final Project	2026-12-16T03:02:07.8430519Z [WARNING]: Collection community.aws does not support Ansible version 2.15.3
+deploy	Deploy Final Project	2026-12-16T03:02:11.1400205Z ok: [i-09f879c35291073f5]
+deploy	Deploy Final Project	2026-12-16T03:02:11.1400863Z
+deploy	Deploy Final Project	2026-12-16T03:02:11.1401378Z TASK [backend : Enable and start backend service] ******************************
+deploy	Deploy Final Project	2026-12-16T03:02:11.1687755Z [WARNING]: Collection community.aws does not support Ansible version 2.15.3
+deploy	Deploy Final Project	2026-12-16T03:02:14.4078941Z ok: [i-09f879c35291073f5]
+deploy	Deploy Final Project	2026-12-16T03:02:14.4079449Z
+deploy	Deploy Final Project	2026-12-16T03:02:14.4079897Z TASK [backend : Apply pending service changes] *********************************
+deploy	Deploy Final Project	2026-12-16T03:02:14.4080536Z
+deploy	Deploy Final Project	2026-12-16T03:02:14.4080932Z TASK [backend : Verify backend health] *****************************************
+deploy	Deploy Final Project	2026-12-16T03:02:14.4383351Z [WARNING]: Collection community.aws does not support Ansible version 2.15.3
+deploy	Deploy Final Project	2026-12-16T03:02:17.7671824Z ok: [i-09f879c35291073f5]
+deploy	Deploy Final Project	2026-12-16T03:02:17.7686330Z
+deploy	Deploy Final Project	2026-12-16T03:02:17.7688256Z PLAY RECAP *********************************************************************
+deploy	Deploy Final Project	2026-12-16T03:02:17.7690001Z i-09f879c35291073f5        : ok=12   changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+deploy	Deploy Final Project	2026-12-16T03:02:17.7691325Z
+deploy	Deploy Final Project	2026-12-16T03:02:17.9504492Z ===== Backend Health Check =====
+deploy	Deploy Final Project	2026-12-16T03:02:17.9594545Z {"service":"backend","status":"ok"}
+deploy	Deploy Final Project	2026-12-16T03:02:17.9598725Z
+deploy	Deploy Final Project	2026-12-16T03:02:17.9599331Z ===== Docker Build =====
+deploy	Deploy Final Project	2026-12-16T03:02:18.7993460Z #0 building with "default" instance using docker driver
+deploy	Deploy Final Project	2026-12-16T03:02:18.7994190Z
+deploy	Deploy Final Project	2026-12-16T03:02:18.7994542Z #1 [internal] load build definition from Dockerfile
+deploy	Deploy Final Project	2026-12-16T03:02:18.7995689Z #1 transferring dockerfile: 638B done
+deploy	Deploy Final Project	2026-12-16T03:02:18.7996253Z #1 DONE 0.0s
+deploy	Deploy Final Project	2026-12-16T03:02:18.7996602Z
+deploy	Deploy Final Project	2026-12-16T03:02:18.7997930Z #2 [internal] load metadata for docker.io/library/python:3.12-slim-bookworm
+deploy	Deploy Final Project	2026-12-16T03:02:18.9084455Z #2 DONE 0.3s
+deploy	Deploy Final Project	2026-12-16T03:02:19.0243439Z
+deploy	Deploy Final Project	2026-12-16T03:02:19.0244374Z #3 [internal] load .dockerignore
+deploy	Deploy Final Project	2026-12-16T03:02:19.0255987Z #3 transferring context: 2B done
+deploy	Deploy Final Project	2026-12-16T03:02:19.0257048Z #3 DONE 0.0s
+deploy	Deploy Final Project	2026-12-16T03:02:19.0257368Z
+deploy	Deploy Final Project	2026-12-16T03:02:19.0258391Z #4 [1/6] FROM docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+deploy	Deploy Final Project	2026-12-16T03:02:19.0261205Z #4 DONE 0.0s
+deploy	Deploy Final Project	2026-12-16T03:02:19.0261506Z
+deploy	Deploy Final Project	2026-12-16T03:02:19.0261778Z #5 [internal] load build context
+deploy	Deploy Final Project	2026-12-16T03:02:19.0262164Z #5 transferring context: 1.08kB done
+deploy	Deploy Final Project	2026-12-16T03:02:19.0262642Z #5 DONE 0.0s
+deploy	Deploy Final Project	2026-12-16T03:02:19.0262791Z
+deploy	Deploy Final Project	2026-12-16T03:02:19.0263096Z #6 [4/6] RUN pip install --no-cache-dir -r requirements.txt
+deploy	Deploy Final Project	2026-12-16T03:02:19.0263616Z #6 CACHED
+deploy	Deploy Final Project	2026-12-16T03:02:19.0440442Z
+deploy	Deploy Final Project	2026-12-16T03:02:19.0440992Z #7 [5/6] COPY app.py ./
+deploy	Deploy Final Project	2026-12-16T03:02:19.0441476Z #7 CACHED
+deploy	Deploy Final Project	2026-12-16T03:02:19.0441700Z
+deploy	Deploy Final Project	2026-12-16T03:02:19.0441865Z #8 [2/6] WORKDIR /app
+deploy	Deploy Final Project	2026-12-16T03:02:19.0442266Z #8 CACHED
+deploy	Deploy Final Project	2026-12-16T03:02:19.0442484Z
+deploy	Deploy Final Project	2026-12-16T03:02:19.0442714Z #9 [3/6] COPY requirements.txt ./
+deploy	Deploy Final Project	2026-12-16T03:02:19.0443204Z #9 CACHED
+deploy	Deploy Final Project	2026-12-16T03:02:19.0443398Z
+deploy	Deploy Final Project	2026-12-16T03:02:19.0444086Z #10 [6/6] RUN useradd --system --no-create-home --uid 10001 appuser     && chown -R appuser:appuser /app
+deploy	Deploy Final Project	2026-12-16T03:02:19.0445040Z #10 CACHED
+deploy	Deploy Final Project	2026-12-16T03:02:19.0445255Z
+deploy	Deploy Final Project	2026-12-16T03:02:19.0445418Z #11 exporting to image
+deploy	Deploy Final Project	2026-12-16T03:02:19.0445904Z #11 exporting layers done
+deploy	Deploy Final Project	2026-12-16T03:02:19.0446938Z #11 writing image sha256:9fd9e769e825422076a5a81bbba55c41f7adbf765bdbf8813899ea89ecea3c11 done
+deploy	Deploy Final Project	2026-12-16T03:02:19.0448205Z #11 naming to docker.io/library/acs730-final-frontend:sha-3ef61dd96db9 done
+deploy	Deploy Final Project	2026-12-16T03:02:19.0449218Z #11 DONE 0.0s
+deploy	Deploy Final Project	2026-12-16T03:02:19.0516997Z ===== Load Image into kind =====
+deploy	Deploy Final Project	2026-12-16T03:02:19.2606473Z Image with ID: sha256:9fd9e769e825422076a5a81bbba55c41f7adbf765bdbf8813899ea89ecea3c11 already present on the node acs730-control-plane but is missing the tag docker.io/library/acs730-final-frontend:sha-3ef61dd96db9. re-tagging...
+deploy	Deploy Final Project	2026-12-16T03:02:19.3659232Z ===== Kubernetes Credentials =====
+deploy	Deploy Final Project	2026-12-16T03:02:19.7203815Z Final Project deployer kubeconfig created.
+deploy	Deploy Final Project	2026-12-16T03:02:19.8066897Z yes
+deploy	Deploy Final Project	2026-12-16T03:02:19.8090580Z ===== Kubernetes ConfigMap =====
+deploy	Deploy Final Project	2026-12-16T03:02:20.1137902Z configmap/frontend-config configured
+deploy	Deploy Final Project	2026-12-16T03:02:20.1170386Z ===== Kubernetes Service =====
+deploy	Deploy Final Project	2026-12-16T03:02:20.3700080Z service/frontend unchanged
+deploy	Deploy Final Project	2026-12-16T03:02:20.3737843Z ===== Kubernetes Deployment =====
+deploy	Deploy Final Project	2026-12-16T03:02:20.6046594Z deployment.apps/frontend configured
+deploy	Deploy Final Project	2026-12-16T03:02:20.6188250Z ===== Wait for Rolling Update =====
+deploy	Deploy Final Project	2026-12-16T03:02:20.7693837Z Waiting for deployment "frontend" rollout to finish: 0 out of 2 new replicas have been updated...
+deploy	Deploy Final Project	2026-12-16T03:02:20.7810367Z Waiting for deployment "frontend" rollout to finish: 1 out of 2 new replicas have been updated...
+deploy	Deploy Final Project	2026-12-16T03:02:24.8262193Z Waiting for deployment "frontend" rollout to finish: 1 out of 2 new replicas have been updated...
+deploy	Deploy Final Project	2026-12-16T03:02:25.0105865Z Waiting for deployment "frontend" rollout to finish: 1 old replicas are pending termination...
+deploy	Deploy Final Project	2026-12-16T03:02:29.0600031Z Waiting for deployment "frontend" rollout to finish: 1 old replicas are pending termination...
+deploy	Deploy Final Project	2026-12-16T03:02:29.1194686Z deployment "frontend" successfully rolled out
+deploy	Deploy Final Project	2026-12-16T03:02:29.1300022Z ===== Frontend Health Check =====
+deploy	Deploy Final Project	2026-12-16T03:02:29.1417549Z {
+deploy	Deploy Final Project	2026-12-16T03:02:29.1438073Z   "status": "ok",
+deploy	Deploy Final Project	2026-12-16T03:02:29.1487969Z   "version": "v1"
+deploy	Deploy Final Project	2026-12-16T03:02:29.1547948Z }
+deploy	Deploy Final Project	2026-12-16T03:02:29.1549254Z ===== Two-Service Integration Test =====
+deploy	Deploy Final Project	2026-12-16T03:02:29.2957832Z curl: (52) Empty reply from server
+deploy	Deploy Final Project	2026-12-16T03:02:31.3152435Z {
+deploy	Deploy Final Project	2026-12-16T03:02:31.3156444Z   "backend": {
+deploy	Deploy Final Project	2026-12-16T03:02:31.3157199Z     "environment": "dev",
+deploy	Deploy Final Project	2026-12-16T03:02:31.3157936Z     "hostname": "ip-10-50-1-200.ec2.internal",
+deploy	Deploy Final Project	2026-12-16T03:02:31.3158738Z     "managed_by": "Ansible",
+deploy	Deploy Final Project	2026-12-16T03:02:31.3159500Z     "operating_system": "Linux",
+deploy	Deploy Final Project	2026-12-16T03:02:31.3160197Z     "service": "acs730-backend",
+deploy	Deploy Final Project	2026-12-16T03:02:31.3161124Z     "status": "ok",
+deploy	Deploy Final Project	2026-12-16T03:02:31.3161677Z     "version": "v1"
+deploy	Deploy Final Project	2026-12-16T03:02:31.3162220Z   },
+deploy	Deploy Final Project	2026-12-16T03:02:31.3162790Z   "service": "acs730-frontend",
+deploy	Deploy Final Project	2026-12-16T03:02:31.3163472Z   "status": "ok",
+deploy	Deploy Final Project	2026-12-16T03:02:31.3163998Z   "version": "v1"
+deploy	Deploy Final Project	2026-12-16T03:02:31.3164574Z }
+deploy	Deploy Final Project	2026-12-16T03:02:31.3165214Z ===== Kubernetes Resources =====
+deploy	Deploy Final Project	2026-12-16T03:02:31.4310565Z NAME                       READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                                   SELECTOR
+deploy	Deploy Final Project	2026-12-16T03:02:31.4312984Z deployment.apps/frontend   2/2     2            2           38m   app          acs730-final-frontend:sha-3ef61dd96db9   app=frontend
+deploy	Deploy Final Project	2026-12-16T03:02:31.4314425Z
+deploy	Deploy Final Project	2026-12-16T03:02:31.4315706Z NAME                                 DESIRED   CURRENT   READY   AGE   CONTAINERS   IMAGES                                   SELECTOR
+deploy	Deploy Final Project	2026-12-16T03:02:31.4318594Z replicaset.apps/frontend-686f9f587   2         2         2       11s   app          acs730-final-frontend:sha-3ef61dd96db9   app=frontend,pod-template-hash=686f9f587
+deploy	Deploy Final Project	2026-12-16T03:02:31.4321928Z replicaset.apps/frontend-687db7876   0         0         0       38m   app          acs730-final-frontend:v1                 app=frontend,pod-template-hash=687db7876
+deploy	Deploy Final Project	2026-12-16T03:02:31.4323992Z
+deploy	Deploy Final Project	2026-12-16T03:02:31.4325618Z NAME                           READY   STATUS    RESTARTS   AGE   IP           NODE                   NOMINATED NODE   READINESS GATES
+deploy	Deploy Final Project	2026-12-16T03:02:31.4328010Z pod/frontend-686f9f587-b446v   1/1     Running   0          11s   10.244.0.7   acs730-control-plane   <none>           <none>
+deploy	Deploy Final Project	2026-12-16T03:02:31.4329870Z pod/frontend-686f9f587-k7br6   1/1     Running   0          7s    10.244.0.8   acs730-control-plane   <none>           <none>
+deploy	Deploy Final Project	2026-12-16T03:02:31.4330962Z
+deploy	Deploy Final Project	2026-12-16T03:02:31.4331647Z NAME               TYPE       CLUSTER-IP     EXTERNAL-IP   PORT(S)          AGE   SELECTOR
+deploy	Deploy Final Project	2026-12-16T03:02:31.4332983Z service/frontend   NodePort   10.96.144.51   <none>        8000:30080/TCP   38m   app=frontend
+deploy	Deploy Final Project	2026-12-16T03:02:31.4355605Z ===== Deployment Completed =====
+deploy	Deploy Final Project	2026-12-16T03:02:31.4452358Z Commit: 3ef61dd96db98795c31015fabc7d3ac3c01cf1e4
+deploy	Deploy Final Project	2026-12-16T03:02:31.4453691Z Image: acs730-final-frontend:sha-3ef61dd96db9
+deploy	Post Checkout repository	﻿2026-12-16T03:02:31.4702955Z Post job cleanup.
+deploy	Post Checkout repository	2026-12-16T03:02:31.6440783Z [command]/usr/bin/git version
+deploy	Post Checkout repository	2026-12-16T03:02:31.6545447Z git version 2.50.1
+deploy	Post Checkout repository	2026-12-16T03:02:31.6596729Z Copying '/home/ec2-user/.gitconfig' to '/home/ec2-user/actions-runner/_work/_temp/39e6ed7c-a2c3-4e4b-94c8-533beccfb464/.gitconfig'
+deploy	Post Checkout repository	2026-12-16T03:02:31.6635634Z Temporarily overriding HOME='/home/ec2-user/actions-runner/_work/_temp/39e6ed7c-a2c3-4e4b-94c8-533beccfb464' before making global git config changes
+deploy	Post Checkout repository	2026-12-16T03:02:31.6657772Z Adding repository directory to the temporary git global config as a safe directory
+deploy	Post Checkout repository	2026-12-16T03:02:31.6660445Z [command]/usr/bin/git config --global --add safe.directory /home/ec2-user/actions-runner/_work/acs730-coursework/acs730-coursework
+deploy	Post Checkout repository	2026-12-16T03:02:31.6787128Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+deploy	Post Checkout repository	2026-12-16T03:02:31.6908980Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+deploy	Post Checkout repository	2026-12-16T03:02:31.7539223Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+deploy	Post Checkout repository	2026-12-16T03:02:31.7679427Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+deploy	Post Checkout repository	2026-12-16T03:02:31.8310683Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+deploy	Post Checkout repository	2026-12-16T03:02:31.8371470Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+deploy	Complete job	﻿2026-12-16T03:02:31.9148796Z Cleaning up orphan processes
+deploy	Complete job	2026-12-16T03:02:32.0640465Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -1,12 +1,15 @@
-NAME                           READY   STATUS    RESTARTS   AGE     IP           NODE                   NOMINATED NODE   READINESS GATES
-pod/frontend-687db7876-8qf5g   1/1     Running   0          2m14s   10.244.0.6   acs730-control-plane   <none>           <none>
-pod/frontend-687db7876-kb79g   1/1     Running   0          2m14s   10.244.0.5   acs730-control-plane   <none>           <none>
+NAME                           READY   STATUS    RESTARTS   AGE   IP            NODE                   NOMINATED NODE   READINESS GATES
+pod/frontend-5ddc5798d-489wq   1/1     Running   0          61m   10.244.0.10   acs730-control-plane   <none>           <none>
+pod/frontend-5ddc5798d-8sggn   1/1     Running   0          61m   10.244.0.9    acs730-control-plane   <none>           <none>
 
 NAME               TYPE       CLUSTER-IP     EXTERNAL-IP   PORT(S)          AGE     SELECTOR
-service/frontend   NodePort   10.96.144.51   <none>        8000:30080/TCP   2m14s   app=frontend
+service/frontend   NodePort   10.96.144.51   <none>        8000:30080/TCP   3h57m   app=frontend
 
-NAME                       READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS   IMAGES                     SELECTOR
-deployment.apps/frontend   2/2     2            2           2m14s   app          acs730-final-frontend:v1   app=frontend
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS   IMAGES                                   SELECTOR
+deployment.apps/frontend   2/2     2            2           3h57m   app          acs730-final-frontend:sha-b49ecfe1cb1b   app=frontend
 
-NAME                                 DESIRED   CURRENT   READY   AGE     CONTAINERS   IMAGES                     SELECTOR
-replicaset.apps/frontend-687db7876   2         2         2       2m14s   app          acs730-final-frontend:v1   app=frontend,pod-template-hash=687db7876
+NAME                                  DESIRED   CURRENT   READY   AGE     CONTAINERS   IMAGES                                   SELECTOR
+replicaset.apps/frontend-586464bc9c   0         0         0       87m     app          acs730-final-frontend:sha-3ef61dd96db9   app=frontend,pod-template-hash=586464bc9c
+replicaset.apps/frontend-5ddc5798d    2         2         2       61m     app          acs730-final-frontend:sha-b49ecfe1cb1b   app=frontend,pod-template-hash=5ddc5798d
+replicaset.apps/frontend-686f9f587    0         0         0       3h19m   app          acs730-final-frontend:sha-3ef61dd96db9   app=frontend,pod-template-hash=686f9f587
+replicaset.apps/frontend-687db7876    0         0         0       3h57m   app          acs730-final-frontend:v1                 app=frontend,pod-template-hash=687db7876
