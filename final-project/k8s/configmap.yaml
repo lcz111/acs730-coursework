@@ -4,4 +4,4 @@ metadata:
   name: frontend-config
   namespace: final-project
 data:
-  BACKEND_URL: "http://100.53.44.249"
+  BACKEND_URL: "http://32.195.69.2"

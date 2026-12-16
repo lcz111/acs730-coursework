@@ -26,7 +26,7 @@ module "web" {
     {
       description = "HTTP from workstation only"
       port        = 80
-      cidr_blocks = ["44.200.67.209/32"]
+      cidr_blocks = ["3.236.156.79/32"]
     }
   ]
 
