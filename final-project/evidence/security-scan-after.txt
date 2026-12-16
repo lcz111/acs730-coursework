@@ -1,0 +1,37 @@
+
+======================================================
+tfsec is joining the Trivy family
+
+tfsec will continue to remain available
+for the time being, although our engineering
+attention will be directed at Trivy going forward.
+
+You can read more here:
+https://github.com/aquasecurity/tfsec/discussions/1994
+======================================================
+  timings
+  ──────────────────────────────────────────
+  disk i/o             284.693µs
+  parsing              47.291416ms
+  adaptation           10.58707ms
+  checks               11.82458ms
+  total                69.987759ms
+
+  counts
+  ──────────────────────────────────────────
+  modules downloaded   0
+  modules processed    2
+  blocks processed     50
+  files read           12
+
+  results
+  ──────────────────────────────────────────
+  passed               7
+  ignored              12
+  critical             0
+  high                 0
+  medium               0
+  low                  0
+
+
+No problems detected!

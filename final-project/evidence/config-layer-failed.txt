@@ -1,0 +1,57 @@
+[WARNING]: Collection amazon.aws does not support Ansible version 2.15.3
+
+PLAY [Configure Final Project backend servers] *********************************
+
+TASK [Gathering Facts] *********************************************************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+ok: [i-09f879c35291073f5]
+
+TASK [backend : Install Python packages] ***************************************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+changed: [i-09f879c35291073f5]
+
+TASK [backend : Create backend service group] **********************************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+changed: [i-09f879c35291073f5]
+
+TASK [backend : Create backend service user] ***********************************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+changed: [i-09f879c35291073f5]
+
+TASK [backend : Create application directory] **********************************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+changed: [i-09f879c35291073f5]
+
+TASK [backend : Install application dependencies] ******************************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+changed: [i-09f879c35291073f5]
+
+TASK [backend : Deploy Flask application] **************************************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+changed: [i-09f879c35291073f5]
+
+TASK [backend : Deploy systemd service] ****************************************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+changed: [i-09f879c35291073f5]
+
+TASK [backend : Enable and start backend service] ******************************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+changed: [i-09f879c35291073f5]
+
+TASK [backend : Apply pending service changes] *********************************
+
+RUNNING HANDLER [backend : Restart backend] ************************************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+changed: [i-09f879c35291073f5]
+
+TASK [backend : Verify backend health] *****************************************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+FAILED - RETRYING: [i-09f879c35291073f5]: Verify backend health (5 retries left).
+FAILED - RETRYING: [i-09f879c35291073f5]: Verify backend health (4 retries left).
+FAILED - RETRYING: [i-09f879c35291073f5]: Verify backend health (3 retries left).
+FAILED - RETRYING: [i-09f879c35291073f5]: Verify backend health (2 retries left).
+FAILED - RETRYING: [i-09f879c35291073f5]: Verify backend health (1 retries left).
+fatal: [i-09f879c35291073f5]: FAILED! => {"attempts": 5, "changed": false, "connection": "close", "content": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.1//EN\" \"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd\">\n\n<html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en\">\n    <head>\n        <title>The page is not found</title>\n        <meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\" />\n        <style type=\"text/css\">\n            /*<![CDATA[*/\n            body {\n                background-color: #fff;\n                color: #000;\n                font-size: 0.9em;\n                font-family: sans-serif,helvetica;\n                margin: 0;\n                padding: 0;\n            }\n            :link {\n                color: #c00;\n            }\n            :visited {\n                color: #c00;\n            }\n            a:hover {\n                color: #f50;\n            }\n            h1 {\n                text-align: center;\n                margin: 0;\n                padding: 0.6em 2em 0.4em;\n                background-color: #294172;\n                color: #fff;\n                font-weight: normal;\n                font-size: 1.75em;\n                border-bottom: 2px solid #000;\n            }\n            h1 strong {\n                font-weight: bold;\n                font-size: 1.5em;\n            }\n            h2 {\n                text-align: center;\n                background-color: #3C6EB4;\n                font-size: 1.1em;\n                font-weight: bold;\n                color: #fff;\n                margin: 0;\n                padding: 0.5em;\n                border-bottom: 2px solid #294172;\n            }\n            h3 {\n                text-align: center;\n                background-color: #ff0000;\n                padding: 0.5em;\n                color: #fff;\n            }\n            hr {\n                display: none;\n            }\n            .content {\n                padding: 1em 5em;\n            }\n            .alert {\n                border: 2px solid #000;\n            }\n\n            img {\n                border: 2px solid #fff;\n                padding: 2px;\n                margin: 2px;\n            }\n            a:hover img {\n                border: 2px solid #294172;\n            }\n            .logos {\n                margin: 1em;\n                text-align: center;\n            }\n            /*]]>*/\n        </style>\n    </head>\n\n    <body>\n        <h1><strong>nginx error!</strong></h1>\n\n        <div class=\"content\">\n\n            <h3>The page you are looking for is not found.</h3>\n\n            <div class=\"alert\">\n                <h2>Website Administrator</h2>\n                <div class=\"content\">\n                    <p>Something has triggered missing webpage on your\n                    website. This is the default 404 error page for\n                    <strong>nginx</strong> that is distributed with\n                    Amazon Linux. It is located\n                    <tt>/usr/share/nginx/html/404.html</tt></p>\n\n                    <p>You should customize this error page for your own\n                    site or edit the <tt>error_page</tt> directive in\n                    the <strong>nginx</strong> configuration file\n                    <tt>/etc/nginx/nginx.conf</tt>.</p>\n                </div>\n                <div class=\"logos\">\n                  <a href=\"http://nginx.net/\"><img\n                    src=\"/nginx-logo.png\"\n                    alt=\"[ Powered by nginx ]\"\n                    width=\"121\" height=\"32\" /></a>\n                </div>\n            </div>\n        </div>\n    </body>\n</html>\n", "content_length": "3464", "content_type": "text/html", "date": "Wed, 16 Dec 2026 01:28:43 GMT", "elapsed": 0, "etag": "\"6b051801-d88\"", "msg": "Status code was 404 and not [200]: HTTP Error 404: Not Found", "redirected": false, "server": "nginx/1.30.8", "status": 404, "url": "http://127.0.0.1/healthz"}
+
+PLAY RECAP *********************************************************************
+i-09f879c35291073f5        : ok=10   changed=9    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0

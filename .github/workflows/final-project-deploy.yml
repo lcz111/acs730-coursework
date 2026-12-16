@@ -1,0 +1,41 @@
+name: final-project-deploy
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'final-project/**'
+      - 'assignment1/terraform/modules/web-infrastructure/**'
+      - '.github/workflows/final-project-deploy.yml'
+      - '.github/workflows/final-project-ci.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: final-project-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, linux, x64, acs730-final]
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Verify runner tools
+        run: |
+          terraform version
+          ansible --version
+          docker version
+          kubectl version --client
+          kind version
+          tfsec --version
+
+      - name: Deploy Final Project
+        run: bash final-project/scripts/deploy.sh
