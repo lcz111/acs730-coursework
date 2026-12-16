@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - 'final-project/**'
+      - '!final-project/evidence/**'
+      - '!final-project/REPORT.md'
+      - '!final-project/README.md'
       - 'assignment1/terraform/modules/web-infrastructure/**'
       - '.github/workflows/final-project-deploy.yml'
       - '.github/workflows/final-project-ci.yml'

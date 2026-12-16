@@ -15,6 +15,7 @@ IMAGE="acs730-final-frontend:$TAG"
 
 echo "===== AWS Credential Identity ====="
 aws sts get-caller-identity
+aws configure list
 
 echo "===== Terraform Security Gate ====="
 tfsec "$TF_DIR" --minimum-severity HIGH --no-color
@@ -94,7 +95,7 @@ curl -fsS --retry 5 --retry-all-errors \
   '
 
 echo "===== Kubernetes Resources ====="
-kubectl -n "$NS" get all -o wide
+kubectl -n "$NS" get deployments,replicasets,pods,services -o wide
 
 echo "===== Deployment Completed ====="
 echo "Commit: $(git rev-parse HEAD)"
