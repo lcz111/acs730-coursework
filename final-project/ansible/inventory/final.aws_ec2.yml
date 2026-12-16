@@ -1,0 +1,19 @@
+---
+plugin: amazon.aws.aws_ec2
+
+regions:
+  - us-east-1
+
+filters:
+  instance-state-name: running
+  tag:Course: ACS730
+  tag:Environment: dev
+  tag:Name: acs730-final-chengzeli-dev-web-*
+
+hostnames:
+  - instance-id
+
+groups:
+  role_backend: true
+
+strict: true

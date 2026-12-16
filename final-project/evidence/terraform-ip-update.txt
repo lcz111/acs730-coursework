@@ -1,0 +1,20 @@
+[0m[1mmodule.web.aws_security_group.web: Modifying... [id=sg-00e75c2d59005e5e0][0m[0m
+[0m[1mmodule.web.aws_security_group.web: Modifications complete after 1s [id=sg-00e75c2d59005e5e0][0m
+[0m[1m[32m
+Apply complete! Resources: 0 added, 1 changed, 0 destroyed.
+[0m[0m[1m[32m
+Outputs:
+
+[0mbackend_public_ips = [
+  "100.53.44.249",
+]
+backend_urls = [
+  "http://100.53.44.249",
+]
+cloudwatch_alarm_name = "acs730-final-chengzeli-dev-cpu-high"
+environment = "dev"
+instance_ids = [
+  "i-09f879c35291073f5",
+]
+security_group_id = "sg-00e75c2d59005e5e0"
+vpc_id = "vpc-0025aa490293cc35c"

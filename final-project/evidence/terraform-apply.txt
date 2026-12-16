@@ -1,0 +1,40 @@
+module.web.aws_vpc.main: Creating...
+module.web.aws_vpc.main: Still creating... [10s elapsed]
+module.web.aws_vpc.main: Creation complete after 12s [id=vpc-0025aa490293cc35c]
+module.web.aws_internet_gateway.main: Creating...
+module.web.aws_subnet.public["b"]: Creating...
+module.web.aws_subnet.public["a"]: Creating...
+module.web.aws_security_group.web: Creating...
+module.web.aws_internet_gateway.main: Creation complete after 0s [id=igw-02826fb8fc203397b]
+module.web.aws_route_table.public: Creating...
+module.web.aws_subnet.public["b"]: Creation complete after 0s [id=subnet-05c29bd790ca015ed]
+module.web.aws_subnet.public["a"]: Creation complete after 0s [id=subnet-029d57c4ab1ac89cf]
+module.web.aws_route_table.public: Creation complete after 1s [id=rtb-0f60e3e23a6ae1082]
+module.web.aws_route_table_association.public["b"]: Creating...
+module.web.aws_route_table_association.public["a"]: Creating...
+module.web.aws_route_table_association.public["b"]: Creation complete after 0s [id=rtbassoc-09fb79d80aacdb8d6]
+module.web.aws_route_table_association.public["a"]: Creation complete after 0s [id=rtbassoc-0bb0aabbb11102c8e]
+module.web.aws_security_group.web: Creation complete after 2s [id=sg-00e75c2d59005e5e0]
+module.web.aws_instance.web[0]: Creating...
+module.web.aws_instance.web[0]: Still creating... [10s elapsed]
+module.web.aws_instance.web[0]: Creation complete after 13s [id=i-09f879c35291073f5]
+module.web.aws_cloudwatch_metric_alarm.cpu_high[0]: Creating...
+module.web.aws_cloudwatch_metric_alarm.cpu_high[0]: Creation complete after 1s [id=acs730-final-chengzeli-dev-cpu-high]
+
+Apply complete! Resources: 10 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+backend_public_ips = [
+  "100.53.44.249",
+]
+backend_urls = [
+  "http://100.53.44.249",
+]
+cloudwatch_alarm_name = "acs730-final-chengzeli-dev-cpu-high"
+environment = "dev"
+instance_ids = [
+  "i-09f879c35291073f5",
+]
+security_group_id = "sg-00e75c2d59005e5e0"
+vpc_id = "vpc-0025aa490293cc35c"

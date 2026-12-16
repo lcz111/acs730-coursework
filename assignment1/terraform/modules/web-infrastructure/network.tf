@@ -41,7 +41,7 @@ resource "aws_subnet" "public" {
   vpc_id                  = aws_vpc.main.id
   cidr_block              = each.value.cidr_block
   availability_zone       = each.value.availability_zone
-  map_public_ip_on_launch = true
+  map_public_ip_on_launch = var.map_public_ip_on_launch
 
   tags = merge(local.common_tags, { Name = "${local.name}-public-${each.key}" })
 }
@@ -72,6 +72,11 @@ resource "aws_route_table_association" "public" {
   route_table_id = aws_route_table.public.id
 }
 
+# Security exception: outbound internet access is required for SSM
+# and package repositories in the Academy lab environment.
+# Final Project restricts outbound traffic to TCP ports 80 and 443.
+# Production alternative: VPC endpoints and controlled egress proxy.
+#tfsec:ignore:aws-ec2-no-public-egress-sgr
 resource "aws_security_group" "web" {
   name        = "${local.name}-web"
   description = "Web ingress for ACS730 ${var.environment}"
@@ -89,12 +94,28 @@ resource "aws_security_group" "web" {
     }
   }
 
-  egress {
-    description = "All outbound"
-    from_port   = 0
-    to_port     = 0
-    protocol    = "-1"
-    cidr_blocks = ["0.0.0.0/0"]
+  dynamic "egress" {
+    for_each = var.restrict_egress ? [80, 443] : []
+
+    content {
+      description = "Outbound HTTP or HTTPS for package repositories and AWS services"
+      from_port   = egress.value
+      to_port     = egress.value
+      protocol    = "tcp"
+      cidr_blocks = ["0.0.0.0/0"]
+    }
+  }
+
+  dynamic "egress" {
+    for_each = var.restrict_egress ? [] : [1]
+
+    content {
+      description = "All outbound - legacy environment compatibility"
+      from_port   = 0
+      to_port     = 0
+      protocol    = "-1"
+      cidr_blocks = ["0.0.0.0/0"]
+    }
   }
 
   tags = merge(local.common_tags, { Name = "${local.name}-web-sg" })

@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: frontend-config
+  namespace: final-project
+data:
+  BACKEND_URL: "http://100.53.44.249"

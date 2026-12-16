@@ -1,0 +1,87 @@
+
+======================================================
+tfsec is joining the Trivy family
+
+tfsec will continue to remain available
+for the time being, although our engineering
+attention will be directed at Trivy going forward.
+
+You can read more here:
+https://github.com/aquasecurity/tfsec/discussions/1994
+======================================================
+
+Result #1 CRITICAL Security group rule allows egress to multiple public internet addresses.
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ../../../assignment1/terraform/modules/web-infrastructure/network.tf:97
+   via main.tf:1-36 (module.web)
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   75    resource "aws_security_group" "web" {
+   ..
+   97  [     cidr_blocks = ["0.0.0.0/0"]
+  ...
+  101    }
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+          ID aws-ec2-no-public-egress-sgr
+      Impact Your port is egressing data to the internet
+  Resolution Set a more restrictive cidr range
+
+  More Information
+  - https://aquasecurity.github.io/tfsec/v1.28.14/checks/aws/ec2/no-public-egress-sgr/
+  - https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/security_group
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+Results #2-3 HIGH Subnet associates public IP address. (2 similar results)
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ../../../assignment1/terraform/modules/web-infrastructure/network.tf:44
+   via main.tf:1-36 (module.web)
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   38    resource "aws_subnet" "public" {
+   39      for_each = local.public_subnets
+   40
+   41      vpc_id                  = aws_vpc.main.id
+   42      cidr_block              = each.value.cidr_block
+   43      availability_zone       = each.value.availability_zone
+   44  [   map_public_ip_on_launch = true (true)
+   45
+   46      tags = merge(local.common_tags, { Name = "${local.name}-public-${each.key}" })
+   47    }
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Individual Causes
+  - ../../../assignment1/terraform/modules/web-infrastructure/network.tf:1-36 (module.web) 2 instances
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+          ID aws-ec2-no-public-ip-subnet
+      Impact The instance is publicly accessible
+  Resolution Set the instance to not be publicly accessible
+
+  More Information
+  - https://aquasecurity.github.io/tfsec/v1.28.14/checks/aws/ec2/no-public-ip-subnet/
+  - https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/subnet#map_public_ip_on_launch
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  timings
+  ──────────────────────────────────────────
+  disk i/o             4.300062ms
+  parsing              32.974719ms
+  adaptation           7.268803ms
+  checks               11.052406ms
+  total                55.59599ms
+
+  counts
+  ──────────────────────────────────────────
+  modules downloaded   0
+  modules processed    2
+  blocks processed     48
+  files read           12
+
+  results
+  ──────────────────────────────────────────
+  passed               5
+  ignored              5
+  critical             1
+  high                 2
+  medium               0
+  low                  0
+
+  5 passed, 5 ignored, 3 potential problem(s) detected.

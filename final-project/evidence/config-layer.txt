@@ -1,0 +1,116 @@
+===== First Successful Ansible Run =====
+[WARNING]: Collection amazon.aws does not support Ansible version 2.15.3
+
+PLAY [Configure Final Project backend servers] *********************************
+
+TASK [Gathering Facts] *********************************************************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+ok: [i-09f879c35291073f5]
+
+TASK [backend : Install Python packages] ***************************************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+ok: [i-09f879c35291073f5]
+
+TASK [backend : Create backend service group] **********************************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+ok: [i-09f879c35291073f5]
+
+TASK [backend : Create backend service user] ***********************************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+ok: [i-09f879c35291073f5]
+
+TASK [backend : Create application directory] **********************************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+ok: [i-09f879c35291073f5]
+
+TASK [backend : Install application dependencies] ******************************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+ok: [i-09f879c35291073f5]
+
+TASK [backend : Deploy Flask application] **************************************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+ok: [i-09f879c35291073f5]
+
+TASK [backend : Deploy systemd service] ****************************************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+ok: [i-09f879c35291073f5]
+
+TASK [backend : Gather installed service facts] ********************************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+ok: [i-09f879c35291073f5]
+
+TASK [backend : Stop and disable legacy nginx] *********************************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+changed: [i-09f879c35291073f5]
+
+TASK [backend : Enable and start backend service] ******************************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+ok: [i-09f879c35291073f5]
+
+TASK [backend : Apply pending service changes] *********************************
+
+TASK [backend : Verify backend health] *****************************************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+ok: [i-09f879c35291073f5]
+
+PLAY RECAP *********************************************************************
+i-09f879c35291073f5        : ok=12   changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+
+
+===== Second Ansible Run: Idempotency =====
+[WARNING]: Collection amazon.aws does not support Ansible version 2.15.3
+
+PLAY [Configure Final Project backend servers] *********************************
+
+TASK [Gathering Facts] *********************************************************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+ok: [i-09f879c35291073f5]
+
+TASK [backend : Install Python packages] ***************************************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+ok: [i-09f879c35291073f5]
+
+TASK [backend : Create backend service group] **********************************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+ok: [i-09f879c35291073f5]
+
+TASK [backend : Create backend service user] ***********************************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+ok: [i-09f879c35291073f5]
+
+TASK [backend : Create application directory] **********************************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+ok: [i-09f879c35291073f5]
+
+TASK [backend : Install application dependencies] ******************************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+ok: [i-09f879c35291073f5]
+
+TASK [backend : Deploy Flask application] **************************************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+ok: [i-09f879c35291073f5]
+
+TASK [backend : Deploy systemd service] ****************************************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+ok: [i-09f879c35291073f5]
+
+TASK [backend : Gather installed service facts] ********************************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+ok: [i-09f879c35291073f5]
+
+TASK [backend : Stop and disable legacy nginx] *********************************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+ok: [i-09f879c35291073f5]
+
+TASK [backend : Enable and start backend service] ******************************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+ok: [i-09f879c35291073f5]
+
+TASK [backend : Apply pending service changes] *********************************
+
+TASK [backend : Verify backend health] *****************************************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+ok: [i-09f879c35291073f5]
+
+PLAY RECAP *********************************************************************
+i-09f879c35291073f5        : ok=12   changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0

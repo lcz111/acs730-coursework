@@ -1,0 +1,12 @@
+NAME                           READY   STATUS    RESTARTS   AGE     IP           NODE                   NOMINATED NODE   READINESS GATES
+pod/frontend-687db7876-8qf5g   1/1     Running   0          2m14s   10.244.0.6   acs730-control-plane   <none>           <none>
+pod/frontend-687db7876-kb79g   1/1     Running   0          2m14s   10.244.0.5   acs730-control-plane   <none>           <none>
+
+NAME               TYPE       CLUSTER-IP     EXTERNAL-IP   PORT(S)          AGE     SELECTOR
+service/frontend   NodePort   10.96.144.51   <none>        8000:30080/TCP   2m14s   app=frontend
+
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS   IMAGES                     SELECTOR
+deployment.apps/frontend   2/2     2            2           2m14s   app          acs730-final-frontend:v1   app=frontend
+
+NAME                                 DESIRED   CURRENT   READY   AGE     CONTAINERS   IMAGES                     SELECTOR
+replicaset.apps/frontend-687db7876   2         2         2       2m14s   app          acs730-final-frontend:v1   app=frontend,pod-template-hash=687db7876

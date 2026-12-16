@@ -120,3 +120,15 @@ variable "enable_cloudwatch_alarm" {
   type        = bool
   default     = false
 }
+
+variable "map_public_ip_on_launch" {
+  description = "Whether public subnets automatically assign public IP addresses."
+  type        = bool
+  default     = true
+}
+
+variable "restrict_egress" {
+  description = "Restrict outbound traffic to HTTP and HTTPS."
+  type        = bool
+  default     = false
+}

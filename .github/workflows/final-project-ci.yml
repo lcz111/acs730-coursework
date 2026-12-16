@@ -1,0 +1,87 @@
+name: final-project-ci
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+    paths:
+      - 'final-project/**'
+      - 'assignment1/terraform/modules/web-infrastructure/**'
+      - '.github/workflows/final-project-ci.yml'
+      - '.github/workflows/final-project-deploy.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  frontend-tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: final-project/app
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run unit tests
+        run: python -m unittest -v
+
+      - name: Build Docker image
+        run: docker build -t acs730-final-frontend:ci .
+
+  terraform-validate:
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        environment: [dev, staging, prod]
+
+    defaults:
+      run:
+        working-directory: final-project/terraform/${{ matrix.environment }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.10.3
+
+      - name: Format check
+        run: terraform fmt -check
+
+      - name: Initialize without remote backend
+        run: terraform init -backend=false -input=false
+
+      - name: Validate Terraform
+        run: terraform validate
+
+  security-gate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install tfsec 1.28.14
+        run: |
+          curl -sSfL --retry 5 -o /tmp/tfsec \
+            https://github.com/aquasecurity/tfsec/releases/download/v1.28.14/tfsec-linux-amd64
+          sudo install -m 0755 /tmp/tfsec /usr/local/bin/tfsec
+
+      - name: Scan all environments
+        run: |
+          set -euo pipefail
+          for env in dev staging prod; do
+            echo "===== Scanning $env ====="
+            tfsec "final-project/terraform/$env" \
+              --minimum-severity HIGH \
+              --no-color
+          done
