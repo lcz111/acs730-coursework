@@ -10,5 +10,5 @@
   },
   "service": "acs730-frontend",
   "status": "ok",
-  "version": "v1"
+  "version": "v2"
 }

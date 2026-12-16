@@ -1,0 +1,25 @@
+module.web.aws_cloudwatch_metric_alarm.cpu_high[0]: Destroying... [id=acs730-final-chengzeli-dev-cpu-high]
+module.web.aws_cloudwatch_metric_alarm.cpu_high[0]: Destruction complete after 0s
+module.web.aws_instance.web[0]: Destroying... [id=i-09f879c35291073f5]
+module.web.aws_instance.web[0]: Still destroying... [id=i-09f879c35291073f5, 10s elapsed]
+module.web.aws_instance.web[0]: Still destroying... [id=i-09f879c35291073f5, 20s elapsed]
+module.web.aws_instance.web[0]: Still destroying... [id=i-09f879c35291073f5, 30s elapsed]
+module.web.aws_instance.web[0]: Destruction complete after 30s
+module.web.aws_route_table_association.public["a"]: Destroying... [id=rtbassoc-0bb0aabbb11102c8e]
+module.web.aws_route_table_association.public["b"]: Destroying... [id=rtbassoc-09fb79d80aacdb8d6]
+module.web.aws_security_group.web: Destroying... [id=sg-00e75c2d59005e5e0]
+module.web.aws_route_table_association.public["b"]: Destruction complete after 0s
+module.web.aws_route_table_association.public["a"]: Destruction complete after 0s
+module.web.aws_subnet.public["b"]: Destroying... [id=subnet-05c29bd790ca015ed]
+module.web.aws_subnet.public["a"]: Destroying... [id=subnet-029d57c4ab1ac89cf]
+module.web.aws_route_table.public: Destroying... [id=rtb-0f60e3e23a6ae1082]
+module.web.aws_security_group.web: Destruction complete after 1s
+module.web.aws_subnet.public["b"]: Destruction complete after 1s
+module.web.aws_route_table.public: Destruction complete after 1s
+module.web.aws_internet_gateway.main: Destroying... [id=igw-02826fb8fc203397b]
+module.web.aws_subnet.public["a"]: Destruction complete after 1s
+module.web.aws_internet_gateway.main: Destruction complete after 0s
+module.web.aws_vpc.main: Destroying... [id=vpc-0025aa490293cc35c]
+module.web.aws_vpc.main: Destruction complete after 1s
+
+Apply complete! Resources: 0 added, 0 changed, 10 destroyed.

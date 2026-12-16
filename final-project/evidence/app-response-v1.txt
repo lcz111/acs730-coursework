@@ -1,0 +1,14 @@
+{
+  "backend": {
+    "environment": "dev",
+    "hostname": "ip-10-50-1-200.ec2.internal",
+    "managed_by": "Ansible",
+    "operating_system": "Linux",
+    "service": "acs730-backend",
+    "status": "ok",
+    "version": "v1"
+  },
+  "service": "acs730-frontend",
+  "status": "ok",
+  "version": "v1"
+}
